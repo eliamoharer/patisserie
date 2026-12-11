@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cake School | Pâtisserie V. Marie — Vaughan</title>
 <meta name="description" content="Private parties, cake decorating classes, and corporate events at Cake School in Vaughan.">
-<meta name="theme-color" content="#00ACED">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" type="image/png" sizes="32x32" href="Assets/brand/favicon-32.png">
 <link rel="apple-touch-icon" href="Assets/brand/apple-touch-icon.png">
@@ -13,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,200;0,300;0,400;1,200;1,300&display=swap" rel="stylesheet">
 <link rel="preload" href="Assets/fonts/GothamBook.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=36">
+<link rel="stylesheet" href="css/site.css?v=38">
 <style>
 /* ===== EVENTS PAGE OVERRIDES ===== */
 
@@ -98,7 +97,9 @@
 /* Hero — luminous radial mist over Cake School studio */
 .hero {
   position: relative;
-  min-height: calc(100lvh + env(safe-area-inset-bottom, 0px));
+  height: 100vh;
+  height: 100lvh;
+  min-height: 100svh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -108,7 +109,7 @@
   padding:
     calc(var(--nav-h) + env(safe-area-inset-top, 0px))
     1.25rem
-    1.5rem;
+    calc(env(safe-area-inset-bottom, 0px) + 2rem);
 }
 .hero-bg {
   position: absolute;
@@ -127,10 +128,10 @@
   z-index: 1;
   pointer-events: none;
   background: radial-gradient(
-    ellipse 52% 48% at 50% 48%,
-    rgba(255, 252, 250, 0.90) 0%,
-    rgba(255, 252, 250, 0.74) 44%,
-    rgba(255, 252, 250, 0.24) 74%,
+    ellipse 68% 36% at 50% 49%,
+    rgba(255, 252, 250, 0.92) 0%,
+    rgba(255, 252, 250, 0.78) 44%,
+    rgba(255, 252, 250, 0.28) 74%,
     rgba(255, 252, 250, 0.04) 100%
   );
 }
@@ -412,7 +413,9 @@
   font-weight: 300;
   z-index: 3000;
   opacity: 0;
-  transition: transform 0.45s ease, opacity 0.45s ease;
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 0.45s ease, opacity 0.45s ease, visibility 0.45s ease;
   text-align: center;
   max-width: 90vw;
   border: 1px solid rgba(0, 172, 237, 0.25);
@@ -420,6 +423,7 @@
 .toast.show {
   transform: translateX(-50%) translateY(0);
   opacity: 1;
+  visibility: visible;
 }
 
 /* ===== RESPONSIVE ===== */
@@ -457,23 +461,58 @@
 @media (max-width: 768px) {
   .nav-cta { padding: 0.5rem 0.9rem; font-size: 0.66rem; height: 34px; }
   .hero {
+    height: 100vh;
+    height: 100lvh;
+    min-height: 100svh;
     padding:
       calc(60px + env(safe-area-inset-top, 0px))
       1rem
-      0;
+      calc(env(safe-area-inset-bottom, 0px) + 2.5rem);
   }
-  .hero-content { padding: 0.75rem; }
-  .hero h1 { font-size: 2.35rem; }
-  .hero-buttons { flex-direction: row; flex-wrap: wrap; justify-content: center; }
-  .hero-buttons .btn { flex: 0 1 auto; min-width: 160px; }
+  .hero-content { padding: 0.75rem 0.25rem; }
+  .hero-house {
+    font-size: clamp(0.68rem, 2.3vw, 0.82rem);
+    margin-bottom: clamp(0.55rem, 1.5svh, 0.85rem);
+  }
+  .hero h1 {
+    font-size: clamp(2.55rem, min(11.5vw, 7svh), 3.85rem);
+    margin-bottom: clamp(0.65rem, 1.8svh, 1rem);
+  }
+  .hero-tagline {
+    font-size: clamp(0.92rem, 3.8vw, 1.12rem);
+    margin-bottom: clamp(1.5rem, 4svh, 2.4rem);
+  }
+  .hero-buttons {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: clamp(0.55rem, 2.2vw, 0.85rem);
+  }
+  .hero-buttons .btn {
+    flex: 0 0 auto;
+    min-width: 0;
+    width: auto;
+    padding: clamp(0.75rem, 2vw, 0.9rem) clamp(1.25rem, 5vw, 1.85rem);
+    font-size: clamp(0.68rem, 2.8vw, 0.76rem);
+  }
 }
 
 @media (max-width: 640px) {
   .footer-inner { grid-template-columns: 1fr; }
+  .toast {
+    top: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + 0.75rem);
+    bottom: auto;
+    left: 1rem;
+    right: 1rem;
+    max-width: none;
+    transform: translateY(-20px);
+  }
+  .toast.show {
+    transform: translateY(0);
+  }
 }
 
 @media (max-width: 480px) {
-  .hero h1 { font-size: 2.4rem; }
   .section-title { font-size: 1.75rem; }
   .how-it-works { padding: 5rem 1.5rem; }
   .inquiry { padding: 5rem 1.5rem; }
@@ -495,7 +534,7 @@
         <a href="#inquiry">Inquire</a>
       </div>
       <div class="nav-actions">
-        <a href="index.html" class="nav-cta">Patisserie</a>
+        <a href="index.html" class="nav-cta">Pâtisserie</a>
         <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu">
           <span></span><span></span><span></span>
         </button>
@@ -510,7 +549,7 @@
   <a href="#kids-parties">Kids Parties</a>
   <a href="#corporate">Corporate</a>
   <a href="#inquiry">Inquire</a>
-  <a href="index.html">Patisserie</a>
+  <a href="index.html">Pâtisserie</a>
 </div>
 
 <!-- HERO -->
@@ -707,7 +746,7 @@
     <div class="footer-brand">
       <h3>Cake School</h3>
       <p>Events &amp; classes · Vaughan</p>
-      <a href="index.html" class="footer-boutique-link">Patisserie →</a>
+      <a href="index.html" class="footer-boutique-link">Pâtisserie →</a>
     </div>
     <div>
       <h4>Experiences</h4>
@@ -731,7 +770,7 @@
   </div>
   <div class="footer-bottom">
     <span>&copy; 2026 Pâtisserie V. Marie · Cake School</span>
-    <span><a href="index.html">Patisserie</a></span>
+    <span><a href="index.html">Pâtisserie</a></span>
   </div>
 </footer>
 
