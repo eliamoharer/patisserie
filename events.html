@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,200;0,300;0,400;1,200;1,300&display=swap" rel="stylesheet">
 <link rel="preload" href="Assets/fonts/GothamBook.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=38">
+<link rel="stylesheet" href="css/site.css?v=39">
 <style>
 /* ===== EVENTS PAGE OVERRIDES ===== */
 
@@ -98,8 +98,8 @@
 .hero {
   position: relative;
   height: 100vh;
-  height: 100lvh;
-  min-height: 100svh;
+  height: calc(100lvh + max(env(safe-area-inset-bottom, 0px), 56px));
+  min-height: calc(100lvh + max(env(safe-area-inset-bottom, 0px), 56px));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -109,7 +109,7 @@
   padding:
     calc(var(--nav-h) + env(safe-area-inset-top, 0px))
     1.25rem
-    calc(env(safe-area-inset-bottom, 0px) + 2rem);
+    calc(max(env(safe-area-inset-bottom, 0px), 56px) + 2rem);
 }
 .hero-bg {
   position: absolute;
@@ -462,12 +462,12 @@
   .nav-cta { padding: 0.5rem 0.9rem; font-size: 0.66rem; height: 34px; }
   .hero {
     height: 100vh;
-    height: 100lvh;
-    min-height: 100svh;
+    height: calc(100lvh + max(env(safe-area-inset-bottom, 0px), 56px));
+    min-height: calc(100lvh + max(env(safe-area-inset-bottom, 0px), 56px));
     padding:
       calc(60px + env(safe-area-inset-top, 0px))
       1rem
-      calc(env(safe-area-inset-bottom, 0px) + 2.5rem);
+      calc(max(env(safe-area-inset-bottom, 0px), 56px) + 2rem);
   }
   .hero-content { padding: 0.75rem 0.25rem; }
   .hero-house {

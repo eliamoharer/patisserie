@@ -397,12 +397,12 @@ h3, h4 {
 }
 .hero--boutique {
   height: 100vh;
-  height: 100lvh;
-  min-height: 100svh;
+  height: calc(100lvh + max(env(safe-area-inset-bottom, 0px), 56px));
+  min-height: calc(100lvh + max(env(safe-area-inset-bottom, 0px), 56px));
   padding:
     calc(var(--nav-h) + env(safe-area-inset-top, 0px))
     1.25rem
-    calc(env(safe-area-inset-bottom, 0px) + 2rem);
+    calc(max(env(safe-area-inset-bottom, 0px), 56px) + 2rem);
   background: var(--cream-deep);
 }
 .hero--boutique .hero-bg {
@@ -1901,12 +1901,12 @@ h3, h4 {
   }
   .hero--boutique {
     height: 100vh;
-    height: 100lvh;
-    min-height: 100svh;
+    height: calc(100lvh + max(env(safe-area-inset-bottom, 0px), 56px));
+    min-height: calc(100lvh + max(env(safe-area-inset-bottom, 0px), 56px));
     padding:
       calc(var(--nav-h) + env(safe-area-inset-top, 0px))
       1rem
-      calc(env(safe-area-inset-bottom, 0px) + 2.5rem);
+      calc(max(env(safe-area-inset-bottom, 0px), 56px) + 2rem);
   }
   .hero--boutique .hero-content {
     padding: 0.75rem 0.25rem;
@@ -1997,4 +1997,23 @@ h3, h4 {
 
 @media (max-width: 420px) {
   .brand-lockup { white-space: normal; }
+}
+
+/* Prevent iOS Safari auto-zoom on focus (requires >= 16px font-size) */
+@media (max-width: 860px), (pointer: coarse) {
+  input,
+  select,
+  textarea,
+  .qty-input,
+  .qty-inline .qty-input,
+  .form-group input,
+  .form-group select,
+  .form-group textarea,
+  .cart-pickup-form .form-group input {
+    font-size: 16px;
+  }
+  .qty-inline button,
+  .qty-inline .qty-input {
+    height: 32px;
+  }
 }
