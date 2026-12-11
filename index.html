@@ -4,14 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pâtisserie V. Marie | Vaughan</title>
-<meta name="description" content="Patisserie and cake school in Vaughan. Fruit cakes, pastries, and celebrations.">
+<meta name="description" content="Pâtisserie V. Marie in Vaughan. Custom celebration cakes, pastries, sweet tables, and hands-on cake school.">
 <meta name="theme-color" content="#00ACED">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" type="image/png" sizes="32x32" href="Assets/brand/favicon-32.png">
 <link rel="apple-touch-icon" href="Assets/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,200;0,300;0,400;1,200;1,300&display=swap" rel="stylesheet">
 <link rel="preload" href="Assets/fonts/GothamBook.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="Assets/fonts/GothamBold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=30">
+<link rel="stylesheet" href="css/site.css?v=36">
 </head>
 <body class="page-shop">
 
@@ -21,10 +23,9 @@
     <div class="nav-end">
       <div class="nav-links" id="navLinksDesktop">
         <a href="#about">About</a>
-        <a href="#store" class="active">Shop</a>
+        <a href="#store">Shop</a>
         <a href="#flavours">Flavours</a>
-        <a href="events.html">Events</a>
-        <a href="#contact">Contact</a>
+        <a href="events.html">Cake School</a>
         <a href="#gallery">Gallery</a>
       </div>
       <div class="nav-right">
@@ -46,16 +47,17 @@
   <a href="#about">About</a>
   <a href="#store">Shop</a>
   <a href="#flavours">Flavours</a>
-  <a href="events.html">Events</a>
-  <a href="#contact">Contact</a>
+  <a href="events.html">Cake School</a>
   <a href="#gallery">Gallery</a>
 </div>
 
 <section class="hero hero--boutique">
+  <div class="hero-bg" role="img" aria-label="Pâtisserie V. Marie boutique interior"></div>
+  <div class="hero-overlay"></div>
   <div class="hero-content">
     <img
       class="hero-logo"
-      src="Assets/brand/logo-hero.svg"
+      src="Assets/brand/logo-open-blue.svg"
       alt="Pâtisserie V. Marie"
       width="609" height="609"
       fetchpriority="high">
@@ -69,31 +71,30 @@
 <section class="intro" id="about">
   <div class="intro-inner">
     <div class="intro-image fade-in">
-      <img src="Assets/images/store-interior.jpg" alt="Pâtisserie V. Marie Cake School" width="800" height="1000">
+      <img src="Assets/images/about-studio.jpg?v=2" alt="Pâtisserie V. Marie studio" width="800" height="1000">
     </div>
     <div class="intro-text fade-in">
-      <p class="section-label">About</p>
-      <h2>Pâtisserie V. Marie</h2>
+      <h2>Welcome to <span class="brand-lockup">Pâtisserie V. Marie</span></h2>
       <div class="gold-line"></div>
-      <p>Welcome to Patisserie V. Marie, where the art of Cake Design meets the sinful pleasures of French Pastry.</p>
-      <p>We invite you to step through the doors of our Vaughan Parisian style boutique. Only the freshest, natural and quality ingredients are used for their assortment of elegant specialty cakes, French inspired pastries and confectionery delights. These one-of-a-kind creations are not only delicious to the palate but also luscious works of art.</p>
+      <p>Where creativity, artistry, and sweet celebrations come together.</p>
+      <p>Specializing in custom celebration cakes, elegant sweet tables, and hands-on cake school experiences.</p>
+      <p>We invite you to discover the art of cake decorating through inspiring interactive classes designed to spark creativity and build confidence. From celebrating special occasions to learning new skills, our cake school event space offers a truly memorable experience.</p>
     </div>
   </div>
 </section>
 
 <section class="store" id="store">
   <div class="store-header fade-in">
-    <p class="section-label">Patisserie</p>
     <h2 class="section-title">Collection</h2>
     <div class="gold-line"></div>
   </div>
 
   <div class="store-filters fade-in" role="tablist" aria-label="Product categories">
-    <button type="button" class="filter-btn active" data-filter="mini">Mini Desserts</button>
+    <button type="button" class="filter-btn active" data-filter="desserts">Desserts</button>
     <button type="button" class="filter-btn" data-filter="verrine">Verrines</button>
     <button type="button" class="filter-btn" data-filter="towers">Towers</button>
     <button type="button" class="filter-btn" data-filter="macarons">Macarons</button>
-    <button type="button" class="filter-btn" data-filter="pastries">Pastries</button>
+    <button type="button" class="filter-btn" data-filter="cupcakes">Cupcakes</button>
   </div>
 
   <div class="products-grid" id="productsGrid"></div>
@@ -105,11 +106,10 @@
       <img src="Assets/images/wedding-cake.jpg" alt="Custom cake" loading="lazy">
     </div>
     <div class="custom-cakes-text fade-in">
-      <p class="section-label">Custom Cakes</p>
-      <h2>Request a cake</h2>
+      <h2>Request a Cake</h2>
       <div class="gold-line"></div>
       <p>Each tier can be a different <a href="#flavours">flavour</a> at no additional charge.</p>
-      <form class="contact-form" id="cakeForm">
+      <form class="contact-form" id="cakeForm" novalidate>
         <div class="form-group">
           <label for="cakeFirst">First Name</label>
           <input id="cakeFirst" type="text" required autocomplete="given-name">
@@ -126,13 +126,75 @@
           <label for="cakePhone">Phone</label>
           <input id="cakePhone" type="tel" autocomplete="tel">
         </div>
+        <div class="form-group full">
+          <label for="cakeRegarding">Regarding</label>
+          <select id="cakeRegarding" required>
+            <option value="" disabled selected>Select occasion</option>
+            <option value="Wedding Cake">Wedding Cake</option>
+            <option value="Birthday Cake">Birthday Cake</option>
+            <option value="Religious Cake">Religious Cake</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
         <div class="form-group">
           <label for="cakeDate">Date</label>
           <input id="cakeDate" type="date" required>
+          <p class="field-note" id="cakeDateNote" hidden></p>
         </div>
         <div class="form-group">
           <label for="cakeServings">Servings</label>
           <input id="cakeServings" type="number" min="1" inputmode="numeric">
+        </div>
+        <div class="form-group">
+          <label for="cakeSponge">Sponge Flavour</label>
+          <select id="cakeSponge" required>
+            <option value="" disabled selected>Select sponge</option>
+            <option value="Vanilla Bean">Vanilla Bean</option>
+            <option value="Chocolate">Chocolate</option>
+            <option value="Marble">Marble</option>
+            <option value="Lemon">Lemon</option>
+            <option value="French Toast">French Toast</option>
+            <option value="Mocha">Mocha</option>
+            <option value="Banana">Banana</option>
+            <option value="Red Velvet">Red Velvet</option>
+            <option value="Multiple tiers — specify in notes">Multiple tiers — specify in notes</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="cakeFilling">Filling Flavour</label>
+          <select id="cakeFilling" required>
+            <option value="" disabled selected>Select filling</option>
+            <optgroup label="Buttercream Fillings">
+              <option value="Buttercream — Vanilla Bean">Vanilla Bean</option>
+              <option value="Buttercream — Vanilla Bean &amp; Salted Dulce de Leche">Vanilla Bean &amp; Salted Dulce de Leche</option>
+              <option value="Buttercream — Chocolate">Chocolate</option>
+              <option value="Buttercream — Hazelnut &amp; Nutella">Hazelnut &amp; Nutella</option>
+              <option value="Buttercream — Raspberry">Raspberry</option>
+              <option value="Buttercream — French Toast">French Toast</option>
+              <option value="Buttercream — Mocha">Mocha</option>
+              <option value="Buttercream — Cookies &amp; Cream">Cookies &amp; Cream</option>
+              <option value="Buttercream — Biscoff">Biscoff</option>
+              <option value="Buttercream — Strawberry">Strawberry</option>
+              <option value="Buttercream — S'mores">S'mores</option>
+            </optgroup>
+            <optgroup label="Custard Fillings">
+              <option value="Custard — Vanilla Bean">Vanilla Bean</option>
+              <option value="Custard — Chocolate">Chocolate</option>
+              <option value="Custard — Hazelnut &amp; Nutella">Hazelnut &amp; Nutella</option>
+              <option value="Custard — Mocha">Mocha</option>
+              <option value="Custard — French Toast">French Toast</option>
+              <option value="Custard — Lemon">Lemon</option>
+              <option value="Custard — S'mores">S'mores</option>
+              <option value="Custard — Strawberry Shortcake (Extra charge)">Strawberry Shortcake (Extra charge)</option>
+              <option value="Custard — Mixed Berry (Extra charge)">Mixed Berry (Extra charge)</option>
+            </optgroup>
+            <option value="Multiple tiers — specify in notes">Multiple tiers — specify in notes</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label for="cakePhoto">Reference Photo</label>
+          <input id="cakePhoto" type="file" accept="image/*" required>
+          <p class="field-note" id="cakePhotoNote" hidden></p>
         </div>
         <div class="form-group full">
           <label for="cakeNotes">Notes</label>
@@ -146,25 +208,14 @@
   </div>
 </section>
 
-<section class="events-band">
-  <div class="events-band-inner fade-in">
-    <p class="section-label">Events</p>
-    <h2>L.V Marie</h2>
-    <div class="gold-line"></div>
-    <p>Private parties, classes, and corporate events.</p>
-    <a href="events.html" class="btn btn-primary">Plan an Event</a>
-  </div>
-</section>
-
 <section class="flavours" id="flavours">
-  <p class="section-label">Cakes</p>
   <h2 class="section-title">Flavours</h2>
   <div class="gold-line"></div>
-  <p class="flavours-lead">Choose <strong>one sponge</strong> and <strong>one filling</strong>.</p>
+  <p class="flavours-lead">Choose a cake flavour, then a filling flavour to match! Each tier can be a different flavour at no additional charge.</p>
 
-  <div class="flavours-grid flavours-grid--pair">
-    <article class="flavour-card flavour-card--step fade-in">
-      <h3>Sponge</h3>
+  <div class="flavours-grid">
+    <article class="flavour-card fade-in">
+      <h3>Sponge Cakes</h3>
       <ul class="flavour-list">
         <li>Vanilla Bean</li>
         <li>Chocolate</li>
@@ -177,94 +228,51 @@
       </ul>
     </article>
 
-    <div class="flavours-connector" aria-hidden="true"><span>+</span></div>
+    <article class="flavour-card fade-in">
+      <h3>Buttercream Fillings</h3>
+      <ul class="flavour-list">
+        <li>Vanilla Bean</li>
+        <li>Vanilla Bean &amp; Salted Dulce de Leche</li>
+        <li>Chocolate</li>
+        <li>Hazelnut &amp; Nutella</li>
+        <li>Raspberry</li>
+        <li>French Toast</li>
+        <li>Mocha</li>
+        <li>Cookies &amp; Cream</li>
+        <li>Biscoff</li>
+        <li>Strawberry</li>
+        <li>S'mores</li>
+      </ul>
+    </article>
 
-    <article class="flavour-card flavour-card--step fade-in">
-      <h3>Filling</h3>
-      <div class="flavour-columns">
-        <div class="flavour-column">
-          <p class="flavour-subhead">Buttercream</p>
-          <ul class="flavour-list">
-            <li>Vanilla Bean</li>
-            <li>Vanilla bean, dulce de leche drizzle, sea salt</li>
-            <li>Chocolate</li>
-            <li>Hazelnut and Nutella</li>
-            <li>Raspberry</li>
-            <li>French Toast</li>
-            <li>Mocha</li>
-            <li>Cookies and Cream</li>
-            <li>Biscoff</li>
-            <li>Strawberry</li>
-            <li>S'more</li>
-          </ul>
-        </div>
-        <div class="flavour-column">
-          <p class="flavour-subhead">Custard</p>
-          <ul class="flavour-list">
-            <li>Vanilla Bean</li>
-            <li>Chocolate</li>
-            <li>Hazelnut and Nutella</li>
-            <li>Mocha</li>
-            <li>French Toast</li>
-            <li>Lemon</li>
-            <li>S'more</li>
-            <li>Strawberry Shortcake <span class="extra">Extra charge</span></li>
-            <li>Mixed Berry <span class="extra">Extra charge</span></li>
-          </ul>
-        </div>
-      </div>
+    <article class="flavour-card fade-in">
+      <h3>Custard Fillings</h3>
+      <ul class="flavour-list">
+        <li>Vanilla Bean</li>
+        <li>Chocolate</li>
+        <li>Hazelnut &amp; Nutella</li>
+        <li>Mocha</li>
+        <li>French Toast</li>
+        <li>Lemon</li>
+        <li>S'mores</li>
+        <li>Strawberry Shortcake <span class="extra">Extra charge</span></li>
+        <li>Mixed Berry <span class="extra">Extra charge</span></li>
+      </ul>
     </article>
   </div>
-
-  <p class="flavours-note">Tiered cakes can be a different flavour on every tier at no additional charge.</p>
 </section>
 
-<section class="contact" id="contact">
-  <div class="contact-inner">
-    <p class="section-label">Contact</p>
-    <h2 class="section-title fade-in">Inquire</h2>
-    <div class="gold-line fade-in"></div>
-
-    <form class="contact-form fade-in" id="contactForm">
-      <div class="form-group">
-        <label for="firstName">First Name</label>
-        <input id="firstName" type="text" required autocomplete="given-name">
-      </div>
-      <div class="form-group">
-        <label for="lastName">Last Name</label>
-        <input id="lastName" type="text" required autocomplete="family-name">
-      </div>
-      <div class="form-group">
-        <label for="email">Email</label>
-        <input id="email" type="email" required autocomplete="email">
-      </div>
-      <div class="form-group">
-        <label for="phone">Phone</label>
-        <input id="phone" type="tel" autocomplete="tel">
-      </div>
-      <div class="form-group full">
-        <label for="inquiryType">Regarding</label>
-        <select id="inquiryType">
-          <option>Order</option>
-          <option>Sweet Table</option>
-          <option>Other</option>
-        </select>
-      </div>
-      <div class="form-group full">
-        <label for="message">Message</label>
-        <textarea id="message"></textarea>
-      </div>
-      <div class="form-submit">
-        <button type="submit" class="btn btn-primary">Send</button>
-      </div>
-    </form>
+<section class="events-band">
+  <div class="events-band-inner fade-in">
+    <h2>Cake School</h2>
+    <div class="gold-line"></div>
+    <p>Private parties, classes, and corporate events.</p>
+    <a href="events.html" class="btn btn-primary">Plan an Event</a>
   </div>
 </section>
 
 <section class="gallery gallery--bleed" id="gallery">
-  <p class="section-label">Instagram</p>
   <h2 class="section-title fade-in"><a href="https://www.instagram.com/patisserievmarie/" target="_blank" rel="noopener">@patisserievmarie</a></h2>
-  <div class="gold-line fade-in"></div>
   <div class="gallery-grid fade-in">
     <div class="gallery-item"><a href="https://www.instagram.com/patisserievmarie/" target="_blank" rel="noopener" aria-label="View on Instagram"><img src="Assets/images/tower-fruit-cherry.jpg" alt="Cherry fruit tower" loading="lazy"></a></div>
     <div class="gallery-item"><a href="https://www.instagram.com/patisserievmarie/" target="_blank" rel="noopener" aria-label="View on Instagram"><img src="Assets/images/cupcake-real.jpg" alt="Cupcakes" loading="lazy"></a></div>
@@ -273,7 +281,7 @@
     <div class="gallery-item"><a href="https://www.instagram.com/patisserievmarie/" target="_blank" rel="noopener" aria-label="View on Instagram"><img src="Assets/images/wedding-cake.jpg" alt="Wedding cake" loading="lazy"></a></div>
     <div class="gallery-item"><a href="https://www.instagram.com/patisserievmarie/" target="_blank" rel="noopener" aria-label="View on Instagram"><img src="Assets/images/cream-puff.jpg" alt="Salted caramel cream puff" loading="lazy"></a></div>
     <div class="gallery-item"><a href="https://www.instagram.com/patisserievmarie/" target="_blank" rel="noopener" aria-label="View on Instagram"><img src="Assets/images/frutti-di-bosco-tart.jpg" alt="Frutti di bosco tart" loading="lazy"></a></div>
-    <div class="gallery-item"><a href="https://www.instagram.com/patisserievmarie/" target="_blank" rel="noopener" aria-label="View on Instagram"><img src="Assets/images/tower-macaron.jpg" alt="Macaron tower" loading="lazy"></a></div>
+    <div class="gallery-item"><a href="https://www.instagram.com/patisserievmarie/" target="_blank" rel="noopener" aria-label="View on Instagram"><img src="Assets/images/tower-macaron.jpg" alt="Lemon meringue tarts and cake pops" loading="lazy"></a></div>
   </div>
 </section>
 
@@ -294,23 +302,23 @@
     <div>
       <h4>Shop</h4>
       <ul>
-        <li><a href="#store" data-shop-filter="mini">Mini Desserts</a></li>
+        <li><a href="#store" data-shop-filter="desserts">Desserts</a></li>
         <li><a href="#store" data-shop-filter="verrine">Verrines</a></li>
         <li><a href="#store" data-shop-filter="towers">Towers</a></li>
         <li><a href="#store" data-shop-filter="macarons">Macarons</a></li>
-        <li><a href="#store" data-shop-filter="pastries">Pastries</a></li>
+        <li><a href="#store" data-shop-filter="cupcakes">Cupcakes</a></li>
+        <li><a href="#custom-cakes">Custom Cakes</a></li>
+        <li><a href="#flavours">Flavours</a></li>
       </ul>
     </div>
     <div>
-      <h4>L.V Marie</h4>
+      <h4>Cake School</h4>
       <ul>
         <li><a href="events.html#private-parties">Private Parties</a></li>
-        <li><a href="events.html#cake-101">Cake 101</a></li>
-        <li><a href="events.html#towers-101">Towers 101</a></li>
+        <li><a href="events.html#cake-menu">Cake Menu</a></li>
         <li><a href="events.html#kids-parties">Kids Parties</a></li>
         <li><a href="events.html#corporate">Corporate</a></li>
-        <li><a href="#custom-cakes">Custom Cakes</a></li>
-        <li><a href="#flavours">Flavours</a></li>
+        <li><a href="events.html#inquiry">Inquire</a></li>
       </ul>
     </div>
     <div>
@@ -325,7 +333,7 @@
   </div>
   <div class="footer-bottom">
     <span>&copy; 2026 Pâtisserie V. Marie</span>
-    <span><a href="events.html">L.V Marie</a></span>
+    <span><a href="events.html">Cake School</a></span>
   </div>
 </footer>
 
@@ -336,7 +344,7 @@
       <button type="button" class="cart-close" id="cartClose" aria-label="Close cart"><span aria-hidden="true">×</span></button>
     </div>
     <div class="cart-items" id="cartItems">
-      <div class="cart-empty"><p>Empty</p></div>
+      <div class="cart-empty"><p>Your selection is empty</p></div>
     </div>
     <div class="cart-footer" id="cartFooter" hidden>
       <div class="cart-row">
@@ -347,8 +355,29 @@
         <span>Total</span>
         <span id="cartTotal">$0.00</span>
       </div>
-      <button type="button" class="btn btn-primary" id="submitOrder">Submit Inquiry</button>
-      <button type="button" class="btn btn-outline-dark" onclick="closeCart()">Continue</button>
+      <form class="cart-pickup-form" id="cartOrderForm" novalidate>
+        <div class="form-group">
+          <label for="cartName">Name</label>
+          <input id="cartName" type="text" required autocomplete="name">
+        </div>
+        <div class="form-group">
+          <label for="cartPhone">Phone</label>
+          <input id="cartPhone" type="tel" required autocomplete="tel">
+        </div>
+        <div class="form-group">
+          <label for="cartDate">Pickup Date</label>
+          <input id="cartDate" type="date" required>
+          <p class="field-note" id="cartDateNote" hidden></p>
+        </div>
+        <div class="form-group">
+          <label for="cartTime">Pickup Time</label>
+          <input id="cartTime" type="time" required>
+        </div>
+        <div class="form-submit-col">
+          <button type="submit" class="btn btn-primary" id="submitOrder">Submit Inquiry</button>
+        </div>
+      </form>
+      <button type="button" class="btn btn-outline-dark" id="cartContinue">Continue</button>
       <p class="cart-note">Pickup at the boutique. No payment yet.</p>
     </div>
   </aside>
@@ -360,7 +389,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/shop.js?v=21"></script>
+<script src="js/shop.js?v=25"></script>
 <script>
   const nav = document.getElementById('nav');
   const navLinks = document.getElementById('navLinks');
@@ -380,26 +409,9 @@
     document.body.classList.add('menu-open');
   }
 
-  /* Nav starts blue over the hero, then swaps to the neutral site chrome
-     as soon as the hero bottom passes under it. */
-  const hero = document.querySelector('.hero--boutique');
-  const navSwitch = () => {
-    const navH = nav.offsetHeight;
-    let onPage = window.scrollY > 40;
-    if (hero) {
-      const heroBottom = hero.offsetTop + hero.offsetHeight;
-      onPage = window.scrollY + navH >= heroBottom - 1;
-    }
-    nav.classList.toggle('nav--on-page', onPage);
-  };
-
   window.addEventListener('scroll', () => {
     nav.classList.toggle('scrolled', window.scrollY > 40);
-    navSwitch();
   }, { passive: true });
-
-  window.addEventListener('resize', navSwitch, { passive: true });
-  navSwitch();
 
   navToggle.addEventListener('click', () => {
     if (navLinks.classList.contains('open')) closeMobileMenu();
@@ -410,16 +422,47 @@
     link.addEventListener('click', () => closeMobileMenu());
   });
 
-  document.getElementById('contactForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    showToast('Received');
-    e.target.reset();
-  });
+  const cakeForm = document.getElementById('cakeForm');
+  const cakeDateInput = document.getElementById('cakeDate');
+  const cakeDateNote = document.getElementById('cakeDateNote');
+  const cakePhotoInput = document.getElementById('cakePhoto');
+  const cakePhotoNote = document.getElementById('cakePhotoNote');
 
-  document.getElementById('cakeForm').addEventListener('submit', (e) => {
+  if (typeof setDateBounds === 'function') {
+    setDateBounds(cakeDateInput);
+  }
+
+  function validateCakePhoto() {
+    const file = cakePhotoInput.files && cakePhotoInput.files[0];
+    let msg = '';
+    if (!file) {
+      msg = 'Please upload a reference photo';
+    } else if (file.type && !file.type.startsWith('image/')) {
+      msg = 'Please select an image file';
+    }
+    cakePhotoInput.classList.toggle('is-invalid', msg !== '');
+    cakePhotoNote.hidden = msg === '';
+    cakePhotoNote.textContent = msg;
+    return msg === '';
+  }
+
+  cakeDateInput.addEventListener('input', () => validateFutureDate(cakeDateInput, cakeDateNote));
+  cakeDateInput.addEventListener('change', () => validateFutureDate(cakeDateInput, cakeDateNote));
+  cakePhotoInput.addEventListener('change', validateCakePhoto);
+
+  cakeForm.addEventListener('submit', (e) => {
     e.preventDefault();
+    const dateOk = validateFutureDate(cakeDateInput, cakeDateNote);
+    const photoOk = validateCakePhoto();
+    if (!cakeForm.reportValidity() || !dateOk || !photoOk) return;
     showToast('Request received');
-    e.target.reset();
+    cakeForm.reset();
+    cakeDateInput.classList.remove('is-invalid');
+    cakeDateNote.hidden = true;
+    cakeDateNote.textContent = '';
+    cakePhotoInput.classList.remove('is-invalid');
+    cakePhotoNote.hidden = true;
+    cakePhotoNote.textContent = '';
   });
 
   const io = new IntersectionObserver((entries) => {

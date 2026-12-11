@@ -3,47 +3,49 @@
 const IMG = 'Assets/images/';
 
 const products = [
-  /* ===== Mini Desserts — $2.50, no size choice ===== */
-  { id: 2, name: 'Mini Cheesecake Dome', category: 'mini', price: 2.5, desc: 'Short crust biscuit, vanilla bean cheesecake.', image: IMG + 'mini-cheesecake.jpg' },
-  { id: 4, name: 'Mini Apple Tart', category: 'mini', price: 2.5, desc: 'Vanilla tart shell, pastry cream, roasted cinnamon apples, toasted crumble.', image: IMG + 'mini-apple-tart.jpg?v=3', photoNote: '1" size' },
-  { id: 6, name: 'Mini Cannoli', category: 'mini', price: 2.5, desc: 'Ricotta, Fior di Sicilia essence, traditional Sicilian cannoli shell.', image: IMG + 'mini-cannoli.jpg' },
-  { id: 10, name: 'Salted Caramel Cream Puff', category: 'mini', price: 2.5, desc: 'Choux pastry, caramel, vanilla custard, Maldon sea salt flakes.', image: IMG + 'cream-puff.jpg' },
-  { id: 11, name: 'Mini Éclair', category: 'mini', price: 2.5, desc: 'Choux pastry, custard filling.', image: IMG + 'eclair.jpg', options: [{ label: 'Filling', type: 'single', choices: ['Vanilla', 'Chocolate', 'Hazelnut'] }, { label: 'Dip colour', type: 'text', optional: true }] },
-  { id: 12, name: 'Mini Bombe', category: 'mini', price: 2.5, desc: 'Nutella or vanilla custard filling.', image: IMG + 'mini-bombe.jpg', options: [{ label: 'Filling', type: 'single', choices: ['Nutella', 'Vanilla Custard'] }] },
-  { id: 13, name: 'Cupcake', category: 'mini', price: 2.5, desc: 'Vanilla, chocolate, red velvet, or lemon.', image: IMG + 'cupcake-real.jpg', options: [{ label: 'Flavour', type: 'single', choices: ['Vanilla', 'Chocolate', 'Red Velvet', 'Lemon'] }, { label: 'Size', type: 'single', choices: [{ label: 'Mini', price: 2.5 }, { label: 'Regular', price: 5 }] }, { label: 'Buttercream colour', type: 'text', optional: true }], addon: { label: 'Add a flower', price: 1 } },
+  /* ===== Desserts (curated order: Cake Pop & Donut at top) ===== */
+  { id: 39, name: 'Cake Pop', category: 'desserts', price: 5, desc: 'Vanilla or chocolate.', image: IMG + 'cake-pop.jpg?v=2', options: [{ label: 'Flavour', type: 'single', choices: ['Vanilla', 'Chocolate'] }, { label: 'Ball', type: 'single', choices: ['Ball up', 'Ball down'] }, { label: 'Dip colour', type: 'text', optional: true }, { label: 'Drizzle colour', type: 'text', optional: true }, { label: 'Topping', type: 'single', optional: true, choices: ['Gold sugar', 'Silver sugar', 'White pearls', 'Multicoloured sprinkles'] }], addon: { label: 'Add a flower', price: 1 } },
+  { id: 38, name: 'Old Fashioned Donut', category: 'desserts', price: 5, desc: 'Hand-dipped old fashioned donut.', image: IMG + 'donut.jpg', options: [{ label: 'Dip colour', type: 'text', optional: true }, { label: 'Drizzle colour', type: 'text', optional: true }, { label: 'Topping', type: 'single', optional: true, choices: ['Gold sugar', 'Silver sugar', 'White pearls', 'Multicoloured sprinkles'] }] },
 
-  /* ===== 1" or 2" choice — grouped together ===== */
-  { id: 1, name: "S'mores Tart", category: 'mini', price: 2.5, dsizes: true, desc: 'Vanilla tart shell layered with caramel, homemade marshmallow, milk chocolate mousse, topped with graham cracker.', image: IMG + 'smores-tart.jpg?v=3', options: [{ label: 'Size', type: 'single', choices: [{ label: '1"', price: 2.5 }, { label: '2"', price: 4 }] }] },
-  { id: 3, name: 'Lemon Meringue Tart', category: 'mini', price: 2.5, dsizes: true, desc: 'Vanilla tart shell, lemon curd, toasted meringue.', image: IMG + 'lemon-meringue-tart.jpg', options: [{ label: 'Size', type: 'single', choices: [{ label: '1"', price: 2.5 }, { label: '2"', price: 4 }] }] },
-  { id: 5, name: 'Frutti di Bosco Tart', category: 'mini', price: 2.5, dsizes: true, desc: 'Vanilla tart shell, pastry cream, mixed fresh berries.', image: IMG + 'frutti-di-bosco-tart.jpg', options: [{ label: 'Size', type: 'single', choices: [{ label: '1"', price: 2.5 }, { label: '2"', price: 4 }] }] },
+  { id: 2, name: 'Mini Cheesecake Dome', category: 'desserts', price: 2.75, desc: 'Short crust biscuit, vanilla bean cheesecake.', image: IMG + 'mini-cheesecake.jpg' },
+  { id: 4, name: 'Mini Apple Tart', category: 'desserts', price: 2.75, desc: 'Vanilla tart shell, pastry cream, roasted cinnamon apples, toasted crumble.', image: IMG + 'mini-apple-tart.jpg?v=3' },
+  { id: 6, name: 'Mini Cannoli', category: 'desserts', price: 2.75, desc: 'Ricotta, Fior di Sicilia essence, traditional Sicilian cannoli shell.', image: IMG + 'mini-cannoli.jpg' },
+  { id: 10, name: 'Salted Caramel Cream Puff', category: 'desserts', price: 2.75, desc: 'Choux pastry, caramel, vanilla custard, Maldon sea salt flakes.', image: IMG + 'cream-puff.jpg' },
+  { id: 11, name: 'Mini Éclair', category: 'desserts', price: 2.75, desc: 'Choux pastry, custard filling.', image: IMG + 'eclair.jpg', options: [{ label: 'Filling', type: 'single', choices: ['Vanilla', 'Chocolate', 'Hazelnut'] }, { label: 'Dip colour', type: 'text', optional: true }] },
+  { id: 12, name: 'Mini Bombe', category: 'desserts', price: 2.75, desc: 'Nutella or vanilla custard filling.', image: IMG + 'mini-bombe.jpg', options: [{ label: 'Filling', type: 'single', choices: ['Nutella', 'Vanilla Custard'] }] },
 
-  /* ===== Mini Desserts — $3.00 ===== */
-  { id: 14, name: 'Madeleine Cookie', category: 'mini', price: 3, desc: 'French madeleine.', image: IMG + 'madeleine.jpg', options: [{ label: 'White chocolate dip colour', type: 'text', optional: true }] },
+  { id: 1, name: "S'mores Tart", category: 'desserts', price: 2.75, dsizes: true, desc: 'Vanilla tart shell layered with caramel, homemade marshmallow, milk chocolate mousse, topped with graham cracker.', image: IMG + 'smores-tart.jpg?v=3', options: [{ label: 'Size', type: 'single', choices: [{ label: '1"', price: 2.75 }, { label: '2"', price: 4 }] }] },
+  { id: 3, name: 'Lemon Meringue Tart', category: 'desserts', price: 2.75, dsizes: true, desc: 'Vanilla tart shell, lemon curd, toasted meringue.', image: IMG + 'lemon-meringue-tart.jpg', options: [{ label: 'Size', type: 'single', choices: [{ label: '1"', price: 2.75 }, { label: '2"', price: 4 }] }] },
+  { id: 5, name: 'Frutti di Bosco Tart', category: 'desserts', price: 2.75, dsizes: true, desc: 'Vanilla tart shell, pastry cream, mixed fresh berries.', image: IMG + 'frutti-di-bosco-tart.jpg', options: [{ label: 'Size', type: 'single', choices: [{ label: '1"', price: 2.75 }, { label: '2"', price: 4 }] }] },
 
-  /* ===== Mini Desserts — $4.00, listed last ===== */
-  { id: 7, name: 'Apple Almond Tart', category: 'mini', price: 4, desc: '2" vanilla tart shell, frangipane, pastry cream, roasted cinnamon apples, toasted crumble, golden almond.', image: IMG + 'apple-almond-tart.jpg?v=3' },
-  { id: 8, name: 'Pecan Tart', category: 'mini', price: 4, desc: '2" vanilla tart shell, maple, honey, toasted pecans.', image: IMG + 'pecan-tart.jpg' },
-  { id: 9, name: 'Chocolate Crème Brûlée Tart', category: 'mini', price: 4, desc: '2" chocolate tart shell, vanilla crème brûlée, dark chocolate mousse.', image: IMG + 'chocolate-creme-brulee-tart.jpg' },
+  { id: 14, name: 'Madeleine Cookie', category: 'desserts', price: 3, desc: 'Classic French butter madeleine.', image: IMG + 'madeleine.jpg', options: [{ label: 'White chocolate dip colour', type: 'text', optional: true }] },
 
-  /* ===== Verrines ===== */
-  { id: 15, name: 'Biscoff Verrine', category: 'verrine', price: 3, desc: 'Lotus cookie crumbs, vanilla cheesecake.', image: IMG + 'verrine-biscoff.jpg' },
-  { id: 16, name: 'Berry Verrine', category: 'verrine', price: 3, desc: 'Gluten free and dairy free.', badge: 'GF', image: IMG + 'verrine-berry.jpg' },
-  { id: 17, name: 'Ferrero Rocher Verrine', category: 'verrine', price: 3, desc: 'Nutella, dark chocolate mousse, chocolate cake, toasted hazelnut, dark chocolate crisp pearls.', image: IMG + 'verrine-ferrero-rocher.jpg' },
-  { id: 18, name: 'Strawberry Cheesecake Verrine', category: 'verrine', price: 3, desc: 'Graham crust, layered vanilla and strawberry cheesecake.', image: IMG + 'verrine-strawberry-cheesecake.jpg' },
-  { id: 19, name: 'Dulce de Leche Verrine', category: 'verrine', price: 3, desc: 'White chocolate mousse, dulce de leche, white chocolate crisp pearls.', image: IMG + 'verrine-dulce-de-leche.jpg' },
-  { id: 20, name: 'Bueno Verrine', category: 'verrine', price: 3, desc: 'Nutella, hazelnut mousse, milk chocolate mousse, Nutella Bueno.', image: IMG + 'verrine-bueno.jpg' },
-  { id: 21, name: 'Oreo Cheesecake Verrine', category: 'verrine', price: 3, desc: 'Oreo crumbs, vanilla cheesecake.', image: IMG + 'verrine-oreo.jpg' },
-  { id: 22, name: 'Tiramisu Verrine', category: 'verrine', price: 3, desc: 'Mascarpone, espresso, savoiardi, Baileys.', image: IMG + 'verrine-tiramisu.jpg' },
+  { id: 7, name: 'Apple Almond Tart', category: 'desserts', price: 4, desc: '2" vanilla tart shell, frangipane, pastry cream, roasted cinnamon apples, toasted crumble, golden almond.', image: IMG + 'apple-almond-tart.jpg?v=3' },
+  { id: 8, name: 'Pecan Tart', category: 'desserts', price: 4, desc: '2" vanilla tart shell, maple, honey, toasted pecans.', image: IMG + 'pecan-tart.jpg' },
+  { id: 9, name: 'Chocolate Crème Brûlée Tart', category: 'desserts', price: 4, desc: '2" chocolate tart shell, vanilla crème brûlée, dark chocolate mousse.', image: IMG + 'chocolate-creme-brulee-tart.jpg' },
+  { id: 40, name: 'Rice Krispie Pop', category: 'desserts', price: 4, desc: 'Homemade marshmallow, vanilla, Rice Krispies on a stick.', image: IMG + 'rice-krispies.jpg?v=2', options: [{ label: 'Dip colour', type: 'text', optional: true }, { label: 'Drizzle colour', type: 'text', optional: true }, { label: 'Topping', type: 'single', optional: true, choices: ['Gold sugar', 'Silver sugar', 'White pearls'] }] },
+  { id: 43, name: 'Dipped Pretzel', category: 'desserts', price: 4, desc: 'Chocolate-dipped pretzel rod.', image: IMG + 'dipped-pretzel.jpg', options: [{ label: 'Dip colour', type: 'text', optional: true }, { label: 'Drizzle colour', type: 'text', optional: true }, { label: 'Topping', type: 'single', optional: true, choices: ['Gold sugar', 'Silver sugar', 'White pearls'] }] },
+
+  /* ===== Verrines ($3.25 each) ===== */
+  { id: 15, name: 'Biscoff Verrine', category: 'verrine', price: 3.25, desc: 'Lotus cookie crumbs, vanilla cheesecake.', image: IMG + 'verrine-biscoff.jpg' },
+  { id: 16, name: 'Berry Verrine', category: 'verrine', price: 3.25, desc: 'Gluten free and dairy free.', image: IMG + 'verrine-berry.jpg' },
+  { id: 17, name: 'Ferrero Rocher Verrine', category: 'verrine', price: 3.25, desc: 'Nutella, dark chocolate mousse, chocolate cake, toasted hazelnut, dark chocolate crisp pearls.', image: IMG + 'verrine-ferrero-rocher.jpg' },
+  { id: 18, name: 'Strawberry Cheesecake Verrine', category: 'verrine', price: 3.25, desc: 'Graham crust, layered vanilla and strawberry cheesecake.', image: IMG + 'verrine-strawberry-cheesecake.jpg' },
+  { id: 19, name: 'Dulce de Leche Verrine', category: 'verrine', price: 3.25, desc: 'White chocolate mousse, dulce de leche, white chocolate crisp pearls.', image: IMG + 'verrine-dulce-de-leche.jpg?v=2' },
+  { id: 20, name: 'Bueno Verrine', category: 'verrine', price: 3.25, desc: 'Nutella, hazelnut mousse, milk chocolate mousse, Kinder Bueno.', image: IMG + 'verrine-bueno.jpg' },
+  { id: 21, name: 'Oreo Cheesecake Verrine', category: 'verrine', price: 3.25, desc: 'Oreo crumbs, vanilla cheesecake.', image: IMG + 'verrine-oreo.jpg' },
+  { id: 22, name: 'Tiramisu Verrine', category: 'verrine', price: 3.25, desc: 'Mascarpone, espresso, savoiardi, Baileys.', image: IMG + 'verrine-tiramisu.jpg' },
 
   /* ===== Towers ===== */
   { id: 23, name: 'Macaron Tower', category: 'towers', price: 225, desc: '12" macaron tower. Larger sizes available on request.', options: [{ label: 'Size', type: 'single', choices: ['12"', 'Larger — request a quote'] }] },
   { id: 24, name: 'Éclair Tower', category: 'towers', price: 225, desc: '12" éclair tower. Larger sizes available on request.', options: [{ label: 'Size', type: 'single', choices: ['12"', 'Larger — request a quote'] }] },
-  { id: 25, name: 'Madeleine Tower', category: 'towers', price: 225, desc: '12" madeleine tower. Larger sizes available on request.', image: IMG + 'tower-madeleine.jpg', badge: 'Showstopper', options: [{ label: 'Size', type: 'single', choices: ['12"', 'Larger — request a quote'] }] },
+  { id: 25, name: 'Madeleine Tower', category: 'towers', price: 225, desc: '12" madeleine tower. Larger sizes available on request.', image: IMG + 'tower-madeleine.jpg', options: [{ label: 'Size', type: 'single', choices: ['12"', 'Larger — request a quote'] }] },
   { id: 26, name: 'Cream Puff Tower', category: 'towers', price: 225, desc: '12" cream puff tower. Larger sizes available on request.', options: [{ label: 'Size', type: 'single', choices: ['12"', 'Larger — request a quote'] }] },
+  { id: 42, name: 'Amaretti Tower', category: 'towers', price: 225, desc: '12" amaretti tower. Larger sizes available on request.', image: IMG + 'tower-amaretti.jpg', options: [{ label: 'Size', type: 'single', choices: ['12"', 'Larger — request a quote'] }] },
   { id: 27, name: 'Fruit Tower', category: 'towers', price: null, inquire: true, desc: 'Seasonal fruit tower — cherry, grape, strawberry, blueberry, blackberry, peach, or mandarin. Price varies per season and size.', image: IMG + 'tower-fruit-cherry.jpg', options: [{ label: 'Size', type: 'single', choices: ['12"', '15"', '20"', '26"', 'Larger — request a quote'] }, { label: 'Fruit', type: 'single', choices: ['Cherry', 'Grape', 'Strawberry', 'Blueberry', 'Blackberry', 'Peach', 'Mandarin'] }] },
 
   /* ===== Macarons ===== */
-  { id: 28, name: 'Macaron — Raspberry', category: 'macarons', price: 2.5, desc: 'French macaron, raspberry.', image: IMG + 'macaron-raspberry.jpg', badge: 'Popular' },
+  { id: 28, name: 'Macaron — Raspberry', category: 'macarons', price: 2.5, desc: 'French macaron, raspberry.', image: IMG + 'macaron-raspberry.jpg' },
   { id: 29, name: 'Macaron — Double Chocolate', category: 'macarons', price: 2.5, desc: 'French macaron, double chocolate.', image: IMG + 'macaron-chocolate.jpg' },
   { id: 30, name: 'Macaron — Salted Caramel', category: 'macarons', price: 2.5, desc: 'French macaron, salted caramel.', image: IMG + 'macaron-salted-caramel.jpg' },
   { id: 31, name: 'Macaron — Passion Fruit', category: 'macarons', price: 2.5, desc: 'French macaron, passion fruit.', image: IMG + 'macaron-passion-fruit.jpg' },
@@ -51,26 +53,28 @@ const products = [
   { id: 33, name: 'Macaron — Hazelnut', category: 'macarons', price: 2.5, desc: 'French macaron, hazelnut.', image: IMG + 'macaron-hazelnut.jpg' },
   { id: 34, name: 'Macaron — Vanilla Bean', category: 'macarons', price: 2.5, desc: 'French macaron, vanilla bean.', image: IMG + 'macaron-vanilla-bean.jpg' },
 
-  /* ===== Pastries — ascending by price ===== */
-  { id: 35, name: 'Croissant', category: 'pastries', price: 2.75, desc: 'Butter croissant.', image: IMG + 'croissant.jpg' },
-  { id: 40, name: 'Rice Krispies Square', category: 'pastries', price: 4, desc: 'Homemade marshmallow, vanilla, Rice Krispies.', image: IMG + 'rice-krispies.jpg', options: [{ label: 'Dip colour', type: 'text', optional: true }, { label: 'Drizzle colour', type: 'text', optional: true }, { label: 'Topping', type: 'single', optional: true, choices: ['Gold sugar', 'Silver sugar', 'White pearls'] }] },
-  { id: 41, name: 'Chocolate-Dipped Strawberries', category: 'pastries', price: 4, desc: 'Sold in sets of three.', image: IMG + 'dipped-strawberries.jpg', options: [{ label: 'Dip colour', type: 'text', optional: true }, { label: 'Drizzle colour', type: 'text', optional: true }, { label: 'Topping', type: 'single', optional: true, choices: ['Gold sugar', 'Silver sugar', 'White pearls'] }] },
-  { id: 36, name: 'Filled Croissant', category: 'pastries', price: 4, desc: 'Vanilla custard or Nutella, icing sugar.', image: IMG + 'filled-croissant.jpg', options: [{ label: 'Filling', type: 'single', choices: ['Vanilla Custard', 'Nutella'] }] },
-  { id: 37, name: 'Almond Croissant', category: 'pastries', price: 4.5, desc: 'Frangipane, toasted almonds, icing sugar.', image: IMG + 'almond-croissant.jpg' },
-  { id: 38, name: 'Old Fashioned Donut', category: 'pastries', price: 5, desc: 'Old fashioned style donut.', image: IMG + 'donut.jpg', options: [{ label: 'Dip colour', type: 'text', optional: true }, { label: 'Drizzle colour', type: 'text', optional: true }, { label: 'Topping', type: 'single', optional: true, choices: ['Gold sugar', 'Silver sugar', 'White pearls', 'Multicoloured sprinkles'] }] },
-  { id: 39, name: 'Cake Pop', category: 'pastries', price: 5, desc: 'Vanilla or chocolate.', image: IMG + 'cake-pop.jpg', options: [{ label: 'Flavour', type: 'single', choices: ['Vanilla', 'Chocolate'] }, { label: 'Ball', type: 'single', choices: ['Ball up', 'Ball down'] }, { label: 'Dip colour', type: 'text', optional: true }, { label: 'Drizzle colour', type: 'text', optional: true }, { label: 'Topping', type: 'single', optional: true, choices: ['Gold sugar', 'Silver sugar', 'White pearls', 'Multicoloured sprinkles'] }], addon: { label: 'Add a flower', price: 1 } },
+  /* ===== Cupcakes ($5.50 each) ===== */
+  { id: 50, name: 'Vanilla Bean Cupcake', category: 'cupcakes', price: 5.5, desc: 'Vanilla bean sponge with vanilla bean buttercream.', image: IMG + 'cupcake-vanilla-bean.jpg' },
+  { id: 51, name: 'Lemon Raspberry Cupcake', category: 'cupcakes', price: 5.5, desc: 'Lemon sponge with raspberry buttercream.', image: IMG + 'cupcake-lemon-raspberry.jpg' },
+  { id: 52, name: 'French Toast Cupcake', category: 'cupcakes', price: 5.5, desc: 'French toast sponge with cinnamon maple buttercream.', image: IMG + 'cupcake-french-toast.jpg' },
+  { id: 53, name: 'Birthday Cake Cupcake', category: 'cupcakes', price: 5.5, desc: 'Confetti sponge with vanilla buttercream and rainbow sprinkles.', image: IMG + 'cupcake-birthday-cake.jpg' },
+  { id: 54, name: 'Cookies & Cream Cupcake', category: 'cupcakes', price: 5.5, desc: 'Chocolate sponge with Oreo buttercream.', image: IMG + 'cupcake-cookies-and-cream.jpg' },
+  { id: 55, name: 'Marble Nutella Cupcake', category: 'cupcakes', price: 5.5, desc: 'Marble sponge with Nutella buttercream and hazelnut.', image: IMG + 'cupcake-marble-nutella.jpg' },
+  { id: 56, name: 'Red Velvet Cupcake', category: 'cupcakes', price: 5.5, desc: 'Red velvet sponge with whipped cream cheese frosting.', image: IMG + 'cupcake-red-velvet.jpg' },
+  { id: 57, name: 'Tiramisu Cupcake', category: 'cupcakes', price: 5.5, desc: 'Espresso-kissed sponge with mascarpone buttercream and cocoa.', image: IMG + 'cupcake-tiramisu.jpg' },
+  { id: 58, name: "S'mores Cupcake", category: 'cupcakes', price: 5.5, desc: 'Chocolate sponge with chocolate buttercream, graham crumbs, and toasted marshmallow.', image: IMG + 'cupcake-smores.jpg' },
 ];
 
 const CATEGORY_LABELS = {
-  mini: 'Mini Desserts',
+  desserts: 'Desserts',
   verrine: 'Verrines',
   towers: 'Towers',
   macarons: 'Macarons',
-  pastries: 'Pastries',
+  cupcakes: 'Cupcakes',
 };
 
 let cart = [];
-let currentFilter = 'mini';
+let currentFilter = 'desserts';
 let activeCustomizeId = null;
 let customizeQty = 1;
 let customizeChoices = [];
@@ -84,6 +88,7 @@ function money(n) {
 function choiceLabel(c) {
   return typeof c === 'string' ? c : c.label;
 }
+
 function choicePrice(c) {
   return typeof c === 'string' ? null : c.price;
 }
@@ -94,6 +99,63 @@ function escapeHtml(s) {
     .replace(/"/g, '&quot;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
+}
+
+function formatLocalYMD(date) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+function setDateBounds(inputEl, minDays = 2) {
+  if (!inputEl) return;
+  const today = new Date();
+  const minDate = new Date(today.getFullYear(), today.getMonth(), today.getDate() + minDays);
+  const maxDate = new Date(today.getFullYear() + 3, today.getMonth(), today.getDate());
+  inputEl.min = formatLocalYMD(minDate);
+  inputEl.max = formatLocalYMD(maxDate);
+}
+
+function validateFutureDate(inputEl, noteEl, minDays = 2) {
+  if (!inputEl) return true;
+  const val = (inputEl.value || '').trim();
+  let msg = '';
+  if (!val) {
+    msg = 'Please select a date';
+  } else {
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(val);
+    if (!match) {
+      msg = 'Please enter a valid date';
+    } else {
+      const y = Number(match[1]);
+      const m = Number(match[2]);
+      const d = Number(match[3]);
+      const dt = new Date(y, m - 1, d);
+      const now = new Date();
+      const minDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + minDays);
+      const maxDate = new Date(now.getFullYear() + 3, now.getMonth(), now.getDate());
+      if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) {
+        msg = 'Please enter a valid calendar date';
+      } else if (dt < minDate) {
+        msg = 'Please select a date at least 48 hours in advance';
+      } else if (dt > maxDate) {
+        msg = 'Please choose a date within 3 years';
+      }
+    }
+  }
+  inputEl.classList.toggle('is-invalid', msg !== '');
+  if (noteEl) {
+    noteEl.hidden = msg === '';
+    noteEl.textContent = msg;
+  }
+  return msg === '';
+}
+
+function clampQty(raw) {
+  const n = parseInt(raw, 10);
+  if (Number.isNaN(n) || n < 1) return null;
+  return Math.min(999, n);
 }
 
 function hasPricedOptions(p) {
@@ -165,14 +227,28 @@ function showToast(msg) {
   showToast._t = setTimeout(() => toast.classList.remove('show'), 2800);
 }
 
-function syncCustomizePanelUI() {
+function goToCakeInquiry(p, choices) {
+  closeCustomize();
+  closeProductModal();
+  const section = document.getElementById('custom-cakes');
+  const regarding = document.getElementById('cakeRegarding');
+  const notes = document.getElementById('cakeNotes');
+  if (regarding) regarding.value = 'Other';
+  if (notes && (!notes.value.trim() || notes.value.startsWith('Fruit Tower inquiry'))) {
+    const details = choices ? optionsLabel(p, choices, false) : '';
+    notes.value = details ? `${p.name} inquiry (${details})` : `${p.name} inquiry`;
+  }
+  section?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function syncCustomizePanelUI(skipInputValue) {
   const panel = document.querySelector('.customize-panel[data-panel]');
   if (!panel || activeCustomizeId == null) return;
   const p = getProduct(activeCustomizeId);
   if (!p) return;
-  const qtyEl = panel.querySelector('[data-qty-value]');
+  const qtyInput = panel.querySelector('[data-qty-input]');
   const totalEl = panel.querySelector('.customize-total');
-  if (qtyEl) qtyEl.textContent = String(customizeQty);
+  if (qtyInput && !skipInputValue) qtyInput.value = String(customizeQty);
   if (totalEl && !p.inquire) totalEl.textContent = money(getUnitPrice(p, customizeChoices, customizeAddon) * customizeQty);
 }
 
@@ -208,7 +284,7 @@ function renderAddonChip(p) {
     <div>
       <span class="customize-label">Extras</span>
       <div class="flavor-chips" role="group" aria-label="Extras">
-        <button type="button" class="flavor-chip${customizeAddon ? ' selected' : ''}" data-addon="1" aria-pressed="${customizeAddon}">${p.addon.label} +${money(p.addon.price).replace('.00', '')}</button>
+        <button type="button" class="flavor-chip${customizeAddon ? ' selected' : ''}" data-addon="1" aria-pressed="${customizeAddon}">${escapeHtml(p.addon.label)} +${money(p.addon.price).replace('.00', '')}</button>
       </div>
     </div>`;
 }
@@ -223,7 +299,7 @@ function renderCustomizePanel(p) {
   return `
     <div class="customize-panel" data-panel="${p.id}">
       <div class="customize-head">
-        <h3 class="product-name">${p.name}</h3>
+        <h3 class="product-name">${escapeHtml(p.name)}</h3>
         <button type="button" class="customize-close" data-close-panel aria-label="Close"><span aria-hidden="true">×</span></button>
       </div>
       ${p.inquire ? '' : `
@@ -231,7 +307,7 @@ function renderCustomizePanel(p) {
         <span class="customize-label">Quantity</span>
         <div class="customize-qty">
           <button type="button" data-qty-delta="-1" aria-label="Decrease">−</button>
-          <span data-qty-value>${customizeQty}</span>
+          <input type="number" class="qty-input" data-qty-input min="1" max="999" inputmode="numeric" value="${customizeQty}" aria-label="Quantity">
           <button type="button" data-qty-delta="1" aria-label="Increase">+</button>
         </div>
       </div>`}
@@ -255,10 +331,28 @@ function bindCustomizePanel(panel) {
   panel.querySelectorAll('[data-qty-delta]').forEach((btn) => {
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
-      customizeQty = Math.max(1, customizeQty + Number(btn.dataset.qtyDelta));
+      customizeQty = Math.min(999, Math.max(1, customizeQty + Number(btn.dataset.qtyDelta)));
       syncCustomizePanelUI();
     });
   });
+
+  const qtyInput = panel.querySelector('[data-qty-input]');
+  if (qtyInput) {
+    qtyInput.addEventListener('click', (e) => e.stopPropagation());
+    qtyInput.addEventListener('keydown', (e) => e.stopPropagation());
+    qtyInput.addEventListener('input', () => {
+      const parsed = clampQty(qtyInput.value);
+      if (parsed != null) {
+        customizeQty = parsed;
+        syncCustomizePanelUI(true);
+      }
+    });
+    qtyInput.addEventListener('blur', () => {
+      const parsed = clampQty(qtyInput.value);
+      customizeQty = parsed != null ? parsed : 1;
+      syncCustomizePanelUI();
+    });
+  }
 
   panel.querySelectorAll('.flavor-chip[data-group]').forEach((chip) => {
     chip.addEventListener('click', (e) => {
@@ -306,11 +400,12 @@ function bindProductEvents() {
     const id = Number(card.dataset.id);
 
     card.addEventListener('click', (e) => {
-      if (e.target.closest('.add-btn, .customize-panel, button')) return;
+      if (e.target.closest('.add-btn, .customize-panel, button, input, a')) return;
       openProductModal(id);
     });
 
     card.addEventListener('keydown', (e) => {
+      if (e.target !== card) return;
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         openProductModal(id);
@@ -322,6 +417,14 @@ function bindProductEvents() {
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
       openCustomize(Number(btn.dataset.add));
+    });
+  });
+
+  document.querySelectorAll('[data-inquire-card]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const p = getProduct(Number(btn.dataset.inquireCard));
+      if (p) goToCakeInquiry(p, null);
     });
   });
 }
@@ -362,26 +465,25 @@ function confirmAdd(id) {
   if (!p) return false;
 
   if (p.inquire) {
-    closeCustomize();
-    closeProductModal();
-    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    goToCakeInquiry(p, customizeChoices);
     return true;
   }
 
+  const qty = Math.min(999, Math.max(1, Number(customizeQty) || 1));
   const unit = getUnitPrice(p, customizeChoices, customizeAddon);
   const label = optionsLabel(p, customizeChoices, customizeAddon);
   const key = label;
   const existing = cart.find((c) => c.id === id && (c.optionsKey || '') === key);
 
   if (existing) {
-    existing.qty += customizeQty;
+    existing.qty = Math.min(999, existing.qty + qty);
   } else {
     cart.push({
       id: p.id,
       name: p.name,
       price: unit,
       image: p.image,
-      qty: customizeQty,
+      qty,
       optionsLabel: label,
       optionsKey: key,
     });
@@ -415,16 +517,16 @@ function updateCartUI() {
 
   itemsEl.innerHTML = cart.map((item, index) => `
     <div class="cart-item">
-      <div class="cart-item-image${item.image ? '' : ' cart-item-image--blank'}">${item.image ? `<img src="${item.image}" alt="">` : ''}</div>
+      <div class="cart-item-image${item.image ? '' : ' cart-item-image--blank'}">${item.image ? `<img src="${escapeHtml(item.image)}" alt="">` : ''}</div>
       <div class="cart-item-details">
-        <p class="cart-item-name">${item.name}</p>
-        ${item.optionsLabel ? `<p class="cart-item-meta">${item.optionsLabel}</p>` : ''}
+        <p class="cart-item-name">${escapeHtml(item.name)}</p>
+        ${item.optionsLabel ? `<p class="cart-item-meta">${escapeHtml(item.optionsLabel)}</p>` : ''}
         <div class="qty-inline">
-          <button type="button" data-cart-qty="${index}" data-delta="-1">−</button>
-          <span>${item.qty}</span>
-          <button type="button" data-cart-qty="${index}" data-delta="1">+</button>
+          <button type="button" data-cart-qty="${index}" data-delta="-1" aria-label="Decrease">−</button>
+          <input type="number" class="qty-input" data-cart-qty-input="${index}" min="1" max="999" inputmode="numeric" value="${item.qty}" aria-label="Quantity">
+          <button type="button" data-cart-qty="${index}" data-delta="1" aria-label="Increase">+</button>
         </div>
-        <p class="cart-item-total">${money(item.price * item.qty)}</p>
+        <p class="cart-item-total" data-cart-item-total="${index}">${money(item.price * item.qty)}</p>
         <button type="button" class="cart-item-remove" data-cart-remove="${index}">Remove</button>
       </div>
     </div>
@@ -436,7 +538,33 @@ function updateCartUI() {
       const delta = Number(btn.dataset.delta);
       cart[i].qty += delta;
       if (cart[i].qty <= 0) cart.splice(i, 1);
+      else cart[i].qty = Math.min(999, cart[i].qty);
       updateCartUI();
+    });
+  });
+
+  itemsEl.querySelectorAll('[data-cart-qty-input]').forEach((input) => {
+    const i = Number(input.dataset.cartQtyInput);
+    input.addEventListener('input', () => {
+      const parsed = clampQty(input.value);
+      if (parsed == null) return;
+      cart[i].qty = parsed;
+      const newCount = cart.reduce((s, c) => s + c.qty, 0);
+      const newTotal = cart.reduce((s, c) => s + c.price * c.qty, 0);
+      document.getElementById('cartCount').textContent = String(newCount);
+      document.getElementById('cartSubtotal').textContent = money(newTotal);
+      document.getElementById('cartTotal').textContent = money(newTotal);
+      const rowTotal = itemsEl.querySelector(`[data-cart-item-total="${i}"]`);
+      if (rowTotal) rowTotal.textContent = money(cart[i].price * cart[i].qty);
+    });
+    input.addEventListener('blur', () => {
+      const parsed = clampQty(input.value);
+      if (parsed == null) {
+        input.value = String(cart[i].qty);
+      } else {
+        cart[i].qty = parsed;
+        updateCartUI();
+      }
     });
   });
 
@@ -474,7 +602,7 @@ function openProductModal(id) {
   const price = p.inquire ? 'Price varies per season' : priceDisplay(p) + priceSuffix(p);
   const chips = (p.options || []).map((_, i) => renderOptionChips(p, i)).join('');
   const imageHtml = p.image
-    ? `<div class="modal-image"><img src="${p.image}" alt="${escapeHtml(p.name)}"></div>`
+    ? `<div class="modal-image"><img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}"></div>`
     : '';
   modal.classList.toggle('product-modal--text', !p.image);
 
@@ -482,7 +610,7 @@ function openProductModal(id) {
     <div>
       <span class="customize-label">Extras</span>
       <div class="flavor-chips" role="group" aria-label="Extras">
-        <button type="button" class="flavor-chip" id="modalAddon" data-addon="1" aria-pressed="false">${p.addon.label} +${money(p.addon.price).replace('.00', '')}</button>
+        <button type="button" class="flavor-chip" id="modalAddon" data-addon="1" aria-pressed="false">${escapeHtml(p.addon.label)} +${money(p.addon.price).replace('.00', '')}</button>
       </div>
     </div>` : '';
 
@@ -494,9 +622,9 @@ function openProductModal(id) {
     <button type="button" class="modal-close" id="modalClose" aria-label="Close"><span aria-hidden="true">×</span></button>
     ${imageHtml}
     <div class="modal-body">
-      <p class="modal-category">${CATEGORY_LABELS[p.category]}</p>
-      <h3>${p.name}</h3>
-      <p class="modal-desc">${p.desc}</p>
+      <p class="modal-category">${escapeHtml(CATEGORY_LABELS[p.category])}</p>
+      <h3>${escapeHtml(p.name)}</h3>
+      <p class="modal-desc">${escapeHtml(p.desc)}</p>
       <p class="modal-price">${price}</p>
       <div class="modal-actions">
         <div class="customize-panel">
@@ -504,7 +632,7 @@ function openProductModal(id) {
           <span class="customize-label">Quantity</span>
           <div class="customize-qty">
             <button type="button" id="modalQtyMinus" aria-label="Decrease">−</button>
-            <span id="modalQtyVal">1</span>
+            <input type="number" class="qty-input" id="modalQtyInput" min="1" max="999" inputmode="numeric" value="1" aria-label="Quantity">
             <button type="button" id="modalQtyPlus" aria-label="Increase">+</button>
           </div>`}
           ${chips}
@@ -518,9 +646,12 @@ function openProductModal(id) {
   overlay.classList.add('open');
   document.body.style.overflow = 'hidden';
 
-  const syncModal = () => {
+  const syncModal = (skipInputValue) => {
     if (!p.inquire) {
-      document.getElementById('modalQtyVal').textContent = String(customizeQty);
+      if (!skipInputValue) {
+        const inputEl = document.getElementById('modalQtyInput');
+        if (inputEl) inputEl.value = String(customizeQty);
+      }
       document.getElementById('modalTotal').textContent = money(getUnitPrice(p, customizeChoices, customizeAddon) * customizeQty);
     }
   };
@@ -531,9 +662,25 @@ function openProductModal(id) {
     syncModal();
   });
   document.getElementById('modalQtyPlus')?.addEventListener('click', () => {
-    customizeQty += 1;
+    customizeQty = Math.min(999, customizeQty + 1);
     syncModal();
   });
+  const modalQtyInput = document.getElementById('modalQtyInput');
+  if (modalQtyInput) {
+    modalQtyInput.addEventListener('input', () => {
+      const parsed = clampQty(modalQtyInput.value);
+      if (parsed != null) {
+        customizeQty = parsed;
+        syncModal(true);
+      }
+    });
+    modalQtyInput.addEventListener('blur', () => {
+      const parsed = clampQty(modalQtyInput.value);
+      customizeQty = parsed != null ? parsed : 1;
+      syncModal();
+    });
+  }
+
   modal.querySelectorAll('.flavor-chip[data-group]').forEach((chip) => {
     chip.addEventListener('click', () => {
       const group = Number(chip.dataset.group);
@@ -562,8 +709,7 @@ function openProductModal(id) {
   });
   document.getElementById('modalAdd').addEventListener('click', () => {
     if (p.inquire) {
-      closeProductModal();
-      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      goToCakeInquiry(p, customizeChoices);
       return;
     }
     if (confirmAdd(id)) closeProductModal();
@@ -578,9 +724,23 @@ function closeProductModal() {
   }
 }
 
-function submitOrder() {
+function submitOrder(e) {
+  if (e) e.preventDefault();
   if (cart.length === 0) return;
+
+  const form = document.getElementById('cartOrderForm');
+  const dateInput = document.getElementById('cartDate');
+  const dateNote = document.getElementById('cartDateNote');
+  const dateOk = validateFutureDate(dateInput, dateNote);
+  if (form && (!form.reportValidity() || !dateOk)) return;
+
   cart = [];
+  if (form) form.reset();
+  if (dateInput) dateInput.classList.remove('is-invalid');
+  if (dateNote) {
+    dateNote.hidden = true;
+    dateNote.textContent = '';
+  }
   updateCartUI();
   closeCart();
   showToast('Inquiry sent');
@@ -613,28 +773,20 @@ function renderProducts(filter) {
 
   activeCustomizeId = null;
 
-  /* One flat grid, cheapest to priciest. The 1"/2" badge does the
-     differentiating so no tier headings are needed. */
-  const ordered = filter === 'mini'
-    ? [...filtered].sort((a, b) => minPrice(a) - minPrice(b))
-    : filtered;
-
   const cardHtml = (p) => {
     const btn = p.inquire
-      ? `<a href="#contact" class="add-btn">Inquire</a>`
+      ? `<button type="button" class="add-btn" data-inquire-card="${p.id}">Inquire</button>`
       : `<button type="button" class="add-btn" data-add="${p.id}">Add</button>`;
     const imageHtml = `
         <div class="product-image${p.image ? '' : ' product-image--blank'}">
-          ${p.badge ? `<span class="product-badge">${escapeHtml(p.badge)}</span>` : ''}
-          ${p.dsizes ? `<span class="product-badge product-badge--size">1" / 2"</span>` : ''}
-          ${p.image ? `<img src="${p.image}" alt="${escapeHtml(p.name)}" loading="lazy" width="600" height="600">` : ''}
+          ${p.image ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy" width="600" height="600">` : '<span class="product-placeholder">Photo coming soon</span>'}
         </div>`;
     return `
       <article class="product-card fade-in visible" data-id="${p.id}" role="button" tabindex="0" aria-label="${escapeHtml(p.name)}">
         ${imageHtml}
         <div class="product-info">
-          <h3 class="product-name">${p.name}</h3>
-          <p class="product-desc">${p.desc}</p>
+          <h3 class="product-name">${escapeHtml(p.name)}</h3>
+          <p class="product-desc">${escapeHtml(p.desc)}</p>
           <div class="product-footer">
             <span class="product-price">${priceDisplay(p)}${priceSuffix(p)}</span>
             ${btn}
@@ -644,7 +796,7 @@ function renderProducts(filter) {
     `;
   };
 
-  grid.innerHTML = ordered.map(cardHtml).join('');
+  grid.innerHTML = filtered.map(cardHtml).join('');
 
   bindProductEvents();
 }
@@ -665,11 +817,18 @@ function initShop() {
 
   document.getElementById('cartToggle').addEventListener('click', openCart);
   document.getElementById('cartClose').addEventListener('click', closeCart);
+  document.getElementById('cartContinue')?.addEventListener('click', closeCart);
   document.getElementById('cartOverlay').addEventListener('click', (e) => {
     if (e.target.id === 'cartOverlay') closeCart();
   });
 
-  document.getElementById('submitOrder').addEventListener('click', submitOrder);
+  const cartDateInput = document.getElementById('cartDate');
+  const cartDateNote = document.getElementById('cartDateNote');
+  setDateBounds(cartDateInput);
+  cartDateInput?.addEventListener('input', () => validateFutureDate(cartDateInput, cartDateNote));
+  cartDateInput?.addEventListener('change', () => validateFutureDate(cartDateInput, cartDateNote));
+
+  document.getElementById('cartOrderForm')?.addEventListener('submit', submitOrder);
 
   document.getElementById('modalOverlay').addEventListener('click', (e) => {
     if (e.target.id === 'modalOverlay') closeProductModal();
@@ -683,7 +842,7 @@ function initShop() {
     }
   });
 
-  renderProducts('mini');
+  renderProducts('desserts');
   updateCartUI();
 }
 

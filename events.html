@@ -3,20 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>L.V Marie — Events & Cake School | Vaughan</title>
-<meta name="description" content="Private parties, cake classes, and corporate events at L.V Marie in Vaughan.">
-<meta name="theme-color" content="#2C2825">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Cake School | Pâtisserie V. Marie — Vaughan</title>
+<meta name="description" content="Private parties, cake decorating classes, and corporate events at Cake School in Vaughan.">
+<meta name="theme-color" content="#00ACED">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" type="image/png" sizes="32x32" href="Assets/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="Assets/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=15">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,200;0,300;0,400;1,200;1,300&display=swap" rel="stylesheet">
+<link rel="preload" href="Assets/fonts/GothamBook.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=36">
 <style>
 /* ===== EVENTS PAGE OVERRIDES ===== */
 
-/* Nav CTA button */
 .nav-end {
-  gap: 2.35rem;
+  gap: 1.4rem;
 }
 .nav-links {
   margin-right: 0;
@@ -30,27 +32,33 @@
   height: 100%;
 }
 .nav-cta {
-  font-size: 0.65rem;
-  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  font-weight: 500;
-  color: var(--white);
-  background: var(--charcoal);
+  font-weight: 400;
+  color: #fff;
+  background: var(--brand);
+  border: 1px solid var(--brand);
   padding: 0.55rem 1.15rem;
   border-radius: var(--radius);
-  transition: background 0.3s ease;
+  transition: background 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease);
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
   height: 36px;
 }
-.nav-cta:hover { background: var(--gold); }
+.nav-cta:hover,
+.nav-cta:focus-visible {
+  background: #fff;
+  color: var(--brand-text);
+  border-color: var(--brand);
+  outline: none;
+}
 
-/* Typography overrides */
 .section-subtitle {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(1.1rem, 2.2vw, 1.45rem);
-  color: var(--warm-grey);
+  font-family: var(--font-sans);
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  color: var(--brand-muted);
   font-style: italic;
   font-weight: 300;
   line-height: 1.5;
@@ -60,44 +68,55 @@
 
 /* Buttons */
 .btn-dark {
-  background: var(--charcoal);
-  color: var(--white);
+  background: var(--brand);
+  color: #fff;
+  border: 1px solid var(--brand);
 }
-.btn-dark:hover { background: var(--gold); }
+.btn-dark:hover,
+.btn-dark:focus-visible {
+  background: #fff;
+  color: var(--brand-text);
+  border-color: var(--brand);
+}
 .btn-sm {
-  padding: 0.75rem 1.8rem;
-  font-size: 0.64rem;
+  padding: 0.75rem 1.85rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
 }
 .btn-outline {
-  background: transparent;
-  color: var(--white);
-  border: 1px solid rgba(255, 252, 250, 0.45);
+  background: var(--brand);
+  color: #fff;
+  border: 1px solid var(--brand);
 }
-.btn-outline:hover {
-  background: var(--white);
-  color: var(--charcoal);
-  border-color: var(--white);
+.btn-outline:hover,
+.btn-outline:focus-visible {
+  background: #fff;
+  color: var(--brand-text);
+  border-color: var(--brand);
 }
 
-/* Hero — dark overlay style */
+/* Hero — luminous radial mist over Cake School studio */
 .hero {
   position: relative;
-  min-height: calc(100lvh + 3.5rem);
+  min-height: calc(100lvh + env(safe-area-inset-bottom, 0px));
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
   overflow: hidden;
-  background: var(--charcoal);
-  padding: 1.25rem;
+  background: var(--cream-deep);
+  padding:
+    calc(var(--nav-h) + env(safe-area-inset-top, 0px))
+    1.25rem
+    1.5rem;
 }
 .hero-bg {
   position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-color: #2C2825;
-  background-image: url('Assets/images/store-interior.jpg');
+  background-color: var(--cream-deep);
+  background-image: url('Assets/images/events-hero.jpg?v=2');
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
@@ -107,8 +126,13 @@
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background:
-    linear-gradient(180deg, rgba(44, 40, 37, 0.48) 0%, rgba(44, 40, 37, 0.3) 45%, rgba(44, 40, 37, 0.62) 100%);
+  background: radial-gradient(
+    ellipse 52% 48% at 50% 48%,
+    rgba(255, 252, 250, 0.90) 0%,
+    rgba(255, 252, 250, 0.74) 44%,
+    rgba(255, 252, 250, 0.24) 74%,
+    rgba(255, 252, 250, 0.04) 100%
+  );
 }
 .hero-content {
   position: relative;
@@ -118,29 +142,35 @@
   width: 100%;
   margin: 0;
 }
+.hero-house {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--brand-muted);
+  margin-bottom: 0.75rem;
+}
 .hero h1 {
   font-size: clamp(2.8rem, 8vw, 5.2rem);
-  font-weight: 400;
-  color: var(--white);
-  margin-bottom: 0.9rem;
-  letter-spacing: -0.01em;
+  font-weight: 200;
+  color: var(--brand-text);
+  margin-bottom: 0.85rem;
+  letter-spacing: -0.02em;
   line-height: 1.05;
-  text-shadow: 0 2px 28px rgba(0, 0, 0, 0.4);
-}
-.hero h1 em {
-  font-style: italic;
-  color: rgba(232, 210, 168, 0.95);
+  text-shadow: none;
 }
 .hero-tagline {
   display: block;
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(1.1rem, 2.4vw, 1.45rem);
-  color: rgba(255, 252, 250, 0.9);
-  font-style: italic;
+  font-family: var(--font-sans);
+  font-size: clamp(0.96rem, 1.8vw, 1.12rem);
+  color: var(--brand-text);
+  font-style: normal;
   font-weight: 300;
-  margin: 0 auto 2.4rem;
-  max-width: 420px;
-  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
+  letter-spacing: 0.015em;
+  margin: 0 auto 2.2rem;
+  max-width: 500px;
+  text-shadow: none;
 }
 .hero-buttons {
   display: flex;
@@ -149,13 +179,19 @@
   flex-wrap: wrap;
   align-items: center;
 }
-.hero .btn-primary {
-  background: var(--white);
-  color: var(--charcoal);
+.hero-buttons .btn {
+  min-width: 200px;
 }
-.hero .btn-primary:hover {
-  background: var(--gold);
-  color: var(--white);
+.hero .btn-primary {
+  background: var(--brand);
+  color: #fff;
+  border: 1px solid var(--brand);
+}
+.hero .btn-primary:hover,
+.hero .btn-primary:focus-visible {
+  background: #fff;
+  color: var(--brand-text);
+  border-color: var(--brand);
 }
 
 /* ===== EVENT SECTIONS ===== */
@@ -179,6 +215,9 @@
   height: 100%;
   object-fit: cover;
 }
+#cake-menu .event-image img {
+  object-position: center 75%;
+}
 
 .event-text {
   display: flex;
@@ -194,25 +233,29 @@
 
 .event-text h2 {
   font-size: clamp(1.9rem, 3.5vw, 2.7rem);
+  font-weight: 200;
+  letter-spacing: -0.01em;
   margin-bottom: 0;
-  color: var(--charcoal);
+  color: var(--brand-text);
+}
+
+.event-text .gold-line {
+  margin: 1.1rem 0 1.6rem;
+  background: linear-gradient(90deg, var(--brand), transparent);
+}
+
+.event-text .btn {
+  align-self: flex-start;
+  min-width: 150px;
 }
 
 .event-text .event-desc {
   font-size: 0.92rem;
-  color: var(--warm-grey);
+  font-weight: 300;
+  color: var(--brand-text);
   line-height: 1.85;
   margin-bottom: 1.75rem;
   max-width: 440px;
-}
-
-.event-text .event-details {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.05rem;
-  font-style: italic;
-  color: var(--charcoal);
-  margin-bottom: 2rem;
-  line-height: 1.65;
 }
 
 .class-list {
@@ -222,23 +265,24 @@
 }
 .class-list li {
   padding: 0.85rem 0;
-  border-top: 1px solid rgba(44, 40, 37, 0.08);
+  border-top: 1px solid rgba(0, 172, 237, 0.14);
 }
 .class-list li:last-child {
-  border-bottom: 1px solid rgba(44, 40, 37, 0.08);
+  border-bottom: 1px solid rgba(0, 172, 237, 0.14);
 }
 .class-list strong {
   display: block;
-  font-family: 'Playfair Display', serif;
-  font-weight: 500;
-  font-size: 1.08rem;
-  color: var(--charcoal);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 1.04rem;
+  color: var(--brand-text);
   margin-bottom: 0.25rem;
 }
 .class-list span {
   display: block;
-  font-size: 0.84rem;
-  color: var(--warm-grey);
+  font-size: 0.88rem;
+  font-weight: 300;
+  color: var(--brand-muted);
   line-height: 1.55;
 }
 
@@ -264,13 +308,14 @@
 
 .how-step {
   padding-top: 1.5rem;
-  border-top: 1px solid var(--gold);
+  border-top: 1px solid var(--brand);
 }
 
 .how-step-num {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-sans);
   font-size: 0.85rem;
-  color: var(--gold);
+  font-weight: 300;
+  color: var(--brand);
   letter-spacing: 0.12em;
   margin-bottom: 1rem;
   font-style: italic;
@@ -278,23 +323,41 @@
 
 .how-step h3 {
   font-size: 1.35rem;
+  font-weight: 300;
+  letter-spacing: 0em;
   margin-bottom: 0.8rem;
-  color: var(--charcoal);
+  color: var(--brand-text);
 }
 
 .how-step p {
-  font-size: 0.88rem;
-  color: var(--warm-grey);
+  font-size: 0.92rem;
+  font-weight: 300;
+  color: var(--brand-muted);
   line-height: 1.8;
 }
 
-/* ===== INQUIRY FORM ===== */
+/* ===== INQUIRY FORM (seamless vertical blend fade) ===== */
 .inquiry {
+  position: relative;
+  overflow: hidden;
   padding: 7rem 2rem;
-  background: var(--cream);
+  background-color: var(--white);
+}
+.inquiry::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: url('Assets/images/inquire-bg.jpg?v=2') center center / cover no-repeat;
+  opacity: 0.16;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.95) 18%, rgba(0, 0, 0, 0.95) 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.95) 18%, rgba(0, 0, 0, 0.95) 82%, transparent 100%);
 }
 
 .inquiry-inner {
+  position: relative;
+  z-index: 1;
   max-width: 680px;
   margin: 0 auto;
   text-align: center;
@@ -306,112 +369,53 @@
 .inquiry-form {
   text-align: left;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 1.2rem;
 }
-
-.form-group {
-  display: flex;
-  flex-direction: column;
+.inquiry-form .form-submit .btn {
+  min-width: 185px;
 }
 
-.form-group.full {
-  grid-column: 1 / -1;
+/* ===== FOOTER OVERRIDES (3 columns) ===== */
+.footer-inner {
+  grid-template-columns: 2fr 1fr 1.2fr;
 }
-
-.form-group label {
-  font-size: 0.64rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--warm-grey);
-  margin-bottom: 0.45rem;
-  font-weight: 500;
-}
-
-.form-group input,
-.form-group textarea,
-.form-group select {
-  padding: 0.85rem 1rem;
-  border: 1px solid rgba(138, 126, 116, 0.25);
-  font-family: 'Outfit', sans-serif;
-  font-size: 0.88rem;
-  font-weight: 300;
-  color: var(--charcoal);
-  background: var(--white);
-  border-radius: var(--radius);
-  transition: border-color 0.3s ease;
-  outline: none;
-  appearance: none;
-  -webkit-appearance: none;
-}
-
-.form-group select {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%238A7E74' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 1rem center;
-  padding-right: 2.5rem;
-  cursor: pointer;
-}
-
-.form-group input:focus,
-.form-group textarea:focus,
-.form-group select:focus {
-  border-color: var(--gold);
-}
-.form-group input.is-invalid,
-.form-group input.is-invalid:focus {
-  border-color: #b42318;
-}
-.field-note {
-  margin-top: 0.4rem;
-  font-size: 0.68rem;
-  line-height: 1.3;
-  color: #b42318;
-}
-
-.form-group textarea {
-  resize: vertical;
-  min-height: 130px;
-}
-
-.form-submit {
-  grid-column: 1 / -1;
-  text-align: center;
-  margin-top: 0.8rem;
-}
-
-/* ===== FOOTER OVERRIDES ===== */
 .footer-boutique-link {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.68rem;
-  letter-spacing: 0.14em;
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--gold);
-  font-weight: 500;
-  transition: color 0.3s ease;
+  color: #fff;
+  font-weight: 400;
+  transition: opacity 0.3s ease;
 }
-.footer-boutique-link:hover { color: var(--white); }
+.footer-boutique-link:hover {
+  opacity: 0.85;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 
 /* ===== TOAST ===== */
 .toast {
   position: fixed;
   bottom: 2rem;
   left: 50%;
+  right: auto;
   transform: translateX(-50%) translateY(120px);
   background: var(--charcoal);
   color: var(--white);
   padding: 1rem 2.2rem;
   border-radius: var(--radius);
   font-size: 0.85rem;
-  font-weight: 400;
+  font-weight: 300;
   z-index: 3000;
   opacity: 0;
   transition: transform 0.45s ease, opacity 0.45s ease;
   text-align: center;
   max-width: 90vw;
-  border: 1px solid rgba(184, 151, 90, 0.25);
+  border: 1px solid rgba(0, 172, 237, 0.25);
 }
 .toast.show {
   transform: translateX(-50%) translateY(0);
@@ -419,6 +423,13 @@
 }
 
 /* ===== RESPONSIVE ===== */
+@media (min-width: 861px) {
+  .hero {
+    height: min(100lvh, 880px);
+    min-height: min(100lvh, 660px);
+  }
+}
+
 @media (max-width: 1024px) {
   .event-text { padding: 3.5rem 3rem; }
   .how-steps { gap: 2rem; }
@@ -440,10 +451,11 @@
     gap: 2.5rem;
   }
   .inquiry-form { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
 }
 
 @media (max-width: 768px) {
-  .nav-cta { padding: 0.5rem 0.85rem; font-size: 0.58rem; height: 34px; }
+  .nav-cta { padding: 0.5rem 0.9rem; font-size: 0.66rem; height: 34px; }
   .hero {
     padding:
       calc(60px + env(safe-area-inset-top, 0px))
@@ -453,13 +465,16 @@
   .hero-content { padding: 0.75rem; }
   .hero h1 { font-size: 2.35rem; }
   .hero-buttons { flex-direction: row; flex-wrap: wrap; justify-content: center; }
-  .hero-buttons .btn { flex: 1 1 auto; min-width: 140px; }
+  .hero-buttons .btn { flex: 0 1 auto; min-width: 160px; }
+}
+
+@media (max-width: 640px) {
+  .footer-inner { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 480px) {
   .hero h1 { font-size: 2.4rem; }
   .section-title { font-size: 1.75rem; }
-  .intro { padding: 4rem 1.5rem; }
   .how-it-works { padding: 5rem 1.5rem; }
   .inquiry { padding: 5rem 1.5rem; }
 }
@@ -470,18 +485,14 @@
 <!-- NAVIGATION -->
 <nav class="nav" id="nav">
   <div class="nav-inner">
-    <div class="nav-left">
-      <a href="events.html" class="nav-logo">L.V. <em>Marie</em></a>
-      <a href="https://maps.google.com/?q=8400+Jane+St+Vaughan+ON" target="_blank" rel="noopener" class="nav-location">8400 Jane St, Vaughan</a>
-    </div>
+    <div class="nav-left"></div>
     <div class="nav-end">
       <div class="nav-links" id="navLinksDesktop">
-        <a href="#about">About</a>
-        <a href="index.html#store">Shop</a>
-        <a href="index.html#flavours">Flavours</a>
-        <a href="#events" class="active">Events</a>
-        <a href="#inquiry">Contact</a>
-        <a href="index.html#gallery">Gallery</a>
+        <a href="#private-parties">Private Parties</a>
+        <a href="#cake-menu">Cake Menu</a>
+        <a href="#kids-parties">Kids Parties</a>
+        <a href="#corporate">Corporate</a>
+        <a href="#inquiry">Inquire</a>
       </div>
       <div class="nav-actions">
         <a href="index.html" class="nav-cta">Patisserie</a>
@@ -494,21 +505,22 @@
 </nav>
 
 <div class="mobile-menu" id="navLinks" hidden>
-  <a href="#about">About</a>
-  <a href="index.html#store">Shop</a>
-  <a href="index.html#flavours">Flavours</a>
-  <a href="#events">Events</a>
-  <a href="#inquiry">Contact</a>
-  <a href="index.html#gallery">Gallery</a>
+  <a href="#private-parties">Private Parties</a>
+  <a href="#cake-menu">Cake Menu</a>
+  <a href="#kids-parties">Kids Parties</a>
+  <a href="#corporate">Corporate</a>
+  <a href="#inquiry">Inquire</a>
+  <a href="index.html">Patisserie</a>
 </div>
 
 <!-- HERO -->
-<section class="hero" id="about">
-  <div class="hero-bg" role="img" aria-label="L.V Marie Cake School"></div>
+<section class="hero">
+  <div class="hero-bg" role="img" aria-label="Cake School studio"></div>
   <div class="hero-overlay"></div>
   <div class="hero-content">
-    <h1>L.V. <em>Marie</em></h1>
-    <p class="hero-tagline">Private parties, classes &amp; corporate events</p>
+    <p class="hero-house">Pâtisserie V. Marie</p>
+    <h1>Cake School</h1>
+    <p class="hero-tagline">Private parties, hands-on classes &amp; corporate events</p>
     <div class="hero-buttons">
       <a href="#events" class="btn btn-primary">Experiences</a>
       <a href="#inquiry" class="btn btn-outline">Inquire</a>
@@ -531,17 +543,17 @@
     </div>
   </section>
 
-  <section class="event-section reverse" id="cake-101">
+  <section class="event-section reverse" id="cake-menu">
     <div class="event-image">
-      <img src="Assets/images/store-interior.jpg" alt="Cake School studio" loading="lazy">
+      <img src="Assets/images/vintage-piping-cake.jpg" alt="Vintage piping raspberry cake" loading="lazy">
     </div>
     <div class="event-text fade-in">
-      <h2>Cake 101</h2>
+      <h2>Cake Menu</h2>
       <div class="gold-line"></div>
       <ul class="class-list">
         <li>
-          <strong>Cake 101</strong>
-          <span>Bake, fill, mask, and learn beginner piping techniques.</span>
+          <strong>Vintage Piping Cake</strong>
+          <span>Bake, fill, mask, and learn vintage buttercream piping techniques.</span>
         </li>
         <li>
           <strong>The Fondant Cake</strong>
@@ -549,7 +561,7 @@
         </li>
         <li>
           <strong>Cookies</strong>
-          <span>Cover dough making, rolling, and decorating with royal icing and fondant.</span>
+          <span>Learn dough making, rolling, and decorating with royal icing and fondant.</span>
         </li>
         <li>
           <strong>Cake Pops</strong>
@@ -560,68 +572,37 @@
           <span>Focus on piping techniques and learning fondant décor.</span>
         </li>
         <li>
-          <strong>Cupcake Bouquet</strong>
-          <span>Learn how to pipe and assemble your own cupcake bouquet.</span>
+          <strong>Mini-Towers</strong>
+          <span>Learn how to assemble your own mini macaron, cream puff, or fruit tower.</span>
         </li>
       </ul>
-      <a href="#inquiry" class="btn btn-dark btn-sm" data-event="Cake 101">Inquire</a>
+      <a href="#inquiry" class="btn btn-dark btn-sm" data-event="Cake Menu">Inquire</a>
     </div>
   </section>
 
-  <section class="event-section" id="towers-101">
-    <div class="event-image">
-      <img src="Assets/images/tower-cream-puff.jpg" alt="Cream puff tower" loading="lazy">
-    </div>
-    <div class="event-text fade-in">
-      <h2>Towers 101</h2>
-      <div class="gold-line"></div>
-      <ul class="class-list">
-        <li>
-          <strong>Mini Macaron Towers</strong>
-          <span>Learn how to make, bake, and fill your own macarons, along with tower assembly.</span>
-        </li>
-        <li>
-          <strong>Mini Cream Puff Towers</strong>
-          <span>Bake, fill, chocolate dip, and assemble towers, including a spun sugar demonstration.</span>
-        </li>
-        <li>
-          <strong>Mini Madeleine Towers</strong>
-          <span>Learn dough preparation, baking, dipping, and tower assembly.</span>
-        </li>
-        <li>
-          <strong>Mini Chocolate Dipped Strawberry Tower</strong>
-          <span>Cover dipping techniques, decoration, and tower assembly.</span>
-        </li>
-      </ul>
-      <a href="#inquiry" class="btn btn-dark btn-sm" data-event="Towers 101">Inquire</a>
-    </div>
-  </section>
-
-  <section class="event-section reverse" id="kids-parties">
+  <section class="event-section" id="kids-parties">
     <div class="event-image">
       <img src="Assets/images/cupcake-real.jpg" alt="Cupcakes for a kids party" loading="lazy">
     </div>
     <div class="event-text fade-in">
       <h2>Kids Parties</h2>
       <div class="gold-line"></div>
+      <p class="event-desc">Any theme, tailored to their celebration.</p>
       <ul class="class-list">
         <li>
-          <strong>Baking, Cupcake Decoration, and Toppers</strong>
+          <strong>Baking, Cupcake Decoration &amp; Toppers</strong>
+          <span>Bake together, pipe cupcakes, and craft custom fondant toppers.</span>
         </li>
         <li>
           <strong>Cake Decorating &amp; Piping</strong>
           <span>Learn piping techniques on a pre-filled and masked cake.</span>
-        </li>
-        <li>
-          <strong>Sugar Flowers &amp; Themes</strong>
-          <span>Simple sugar flower making, or a themed cake tailored to their party.</span>
         </li>
       </ul>
       <a href="#inquiry" class="btn btn-dark btn-sm" data-event="Kids Parties">Inquire</a>
     </div>
   </section>
 
-  <section class="event-section" id="corporate">
+  <section class="event-section reverse" id="corporate">
     <div class="event-image">
       <img src="Assets/images/dessert-spread.jpg" alt="Dessert table" loading="lazy">
     </div>
@@ -638,8 +619,7 @@
 <!-- HOW IT WORKS -->
 <section class="how-it-works">
   <div class="how-inner">
-    <p class="section-label fade-in">Process</p>
-    <h2 class="section-title fade-in">How it works</h2>
+    <h2 class="section-title fade-in">How It Works</h2>
     <div class="gold-line center fade-in"></div>
     <div class="how-steps">
       <div class="how-step fade-in">
@@ -664,11 +644,10 @@
 <!-- INQUIRY FORM -->
 <section class="inquiry" id="inquiry">
   <div class="inquiry-inner">
-    <p class="section-label fade-in">Contact</p>
     <h2 class="section-title fade-in">Inquire</h2>
     <div class="gold-line center fade-in"></div>
 
-    <form class="inquiry-form fade-in" id="inquiryForm" onsubmit="handleInquiry(event)">
+    <form class="inquiry-form fade-in" id="inquiryForm" novalidate>
       <div class="form-group">
         <label for="name">Name</label>
         <input type="text" id="name" name="name" required>
@@ -686,24 +665,17 @@
         <select id="eventType" name="eventType" required>
           <option value="" disabled selected>Select</option>
           <option value="Private Party">Private Party</option>
-          <optgroup label="Cake 101">
-            <option>Cake 101</option>
+          <optgroup label="Cake Menu">
+            <option>Vintage Piping Cake</option>
             <option>The Fondant Cake</option>
             <option>Cookies</option>
             <option>Cake Pops</option>
             <option>Cupcakes</option>
-            <option>Cupcake Bouquet</option>
-          </optgroup>
-          <optgroup label="Towers 101">
-            <option>Mini Macaron Towers</option>
-            <option>Mini Cream Puff Towers</option>
-            <option>Mini Madeleine Towers</option>
-            <option>Mini Chocolate Dipped Strawberry Tower</option>
+            <option>Mini-Towers</option>
           </optgroup>
           <optgroup label="Kids Parties">
-            <option>Baking, Cupcake Decoration, and Toppers</option>
+            <option>Baking, Cupcake Decoration &amp; Toppers</option>
             <option>Cake Decorating &amp; Piping</option>
-            <option>Sugar Flowers &amp; Themes</option>
           </optgroup>
           <option value="Corporate">Corporate</option>
         </select>
@@ -711,6 +683,7 @@
       <div class="form-group">
         <label for="date">Date</label>
         <input type="date" id="date" name="date">
+        <p class="field-note" id="dateNote" hidden></p>
       </div>
       <div class="form-group">
         <label for="guests">Guests</label>
@@ -732,18 +705,18 @@
 <footer class="footer">
   <div class="footer-inner">
     <div class="footer-brand">
-      <h3>L.V. <em>Marie</em></h3>
-      <p>Events & cake school · Vaughan</p>
+      <h3>Cake School</h3>
+      <p>Events &amp; classes · Vaughan</p>
       <a href="index.html" class="footer-boutique-link">Patisserie →</a>
     </div>
     <div>
       <h4>Experiences</h4>
       <ul>
         <li><a href="#private-parties">Private Parties</a></li>
-        <li><a href="#cake-101">Cake 101</a></li>
-        <li><a href="#towers-101">Towers 101</a></li>
+        <li><a href="#cake-menu">Cake Menu</a></li>
         <li><a href="#kids-parties">Kids Parties</a></li>
         <li><a href="#corporate">Corporate</a></li>
+        <li><a href="#inquiry">Inquire</a></li>
       </ul>
     </div>
     <div>
@@ -757,7 +730,7 @@
     </div>
   </div>
   <div class="footer-bottom">
-    <span>&copy; 2026 L.V Marie</span>
+    <span>&copy; 2026 Pâtisserie V. Marie · Cake School</span>
     <span><a href="index.html">Patisserie</a></span>
   </div>
 </footer>
@@ -781,7 +754,7 @@ document.getElementById('navToggle').addEventListener('click', () => {
   document.body.classList.toggle('menu-open', open);
 });
 
-document.querySelectorAll('#navLinks a').forEach(link => {
+document.querySelectorAll('#navLinks a').forEach((link) => {
   link.addEventListener('click', () => {
     const links = document.getElementById('navLinks');
     links.classList.remove('open');
@@ -792,7 +765,7 @@ document.querySelectorAll('#navLinks a').forEach(link => {
 });
 
 // Pre-fill event type from section CTAs
-document.querySelectorAll('[data-event]').forEach(btn => {
+document.querySelectorAll('[data-event]').forEach((btn) => {
   btn.addEventListener('click', () => {
     const select = document.getElementById('eventType');
     const val = btn.getAttribute('data-event');
@@ -807,9 +780,52 @@ document.querySelectorAll('[data-event]').forEach(btn => {
   });
 });
 
-// Inquiry form
+// Inquiry form validation
 const guestsInput = document.getElementById('guests');
 const guestsNote = document.getElementById('guestsNote');
+const dateInput = document.getElementById('date');
+const dateNote = document.getElementById('dateNote');
+const inquiryForm = document.getElementById('inquiryForm');
+
+(function setEventDateBounds() {
+  const today = new Date();
+  const minDate = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 2);
+  const maxDate = new Date(today.getFullYear() + 3, today.getMonth(), today.getDate());
+  const fmt = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  dateInput.min = fmt(minDate);
+  dateInput.max = fmt(maxDate);
+})();
+
+function validateOptionalFutureDate() {
+  const val = (dateInput.value || '').trim();
+  let msg = '';
+  if (val) {
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(val);
+    if (!match) {
+      msg = 'Please enter a valid date';
+    } else {
+      const y = Number(match[1]);
+      const m = Number(match[2]);
+      const d = Number(match[3]);
+      const dt = new Date(y, m - 1, d);
+      const now = new Date();
+      const minDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 2);
+      const maxDate = new Date(now.getFullYear() + 3, now.getMonth(), now.getDate());
+      if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) {
+        msg = 'Please enter a valid calendar date';
+      } else if (dt < minDate) {
+        msg = 'Please select a date at least 48 hours in advance';
+      } else if (dt > maxDate) {
+        msg = 'Please choose a date within 3 years';
+      }
+    }
+  }
+  dateInput.classList.toggle('is-invalid', msg !== '');
+  dateNote.hidden = msg === '';
+  dateNote.textContent = msg;
+  return msg === '';
+}
+
 function guestsMessage() {
   if (guestsInput.value === '') return '';
   const n = Number(guestsInput.value);
@@ -818,40 +834,75 @@ function guestsMessage() {
   if (n > 16) return 'Maximum 16';
   return '';
 }
+
 function showGuestsNote() {
   const msg = guestsMessage();
   guestsInput.classList.toggle('is-invalid', msg !== '');
   guestsNote.hidden = msg === '';
   guestsNote.textContent = msg;
 }
-guestsInput.addEventListener('input', showGuestsNote);
 
-function handleInquiry(e) {
+guestsInput.addEventListener('input', showGuestsNote);
+dateInput.addEventListener('input', validateOptionalFutureDate);
+dateInput.addEventListener('change', validateOptionalFutureDate);
+
+inquiryForm.addEventListener('submit', (e) => {
   e.preventDefault();
   showGuestsNote();
-  if (guestsMessage()) return;
+  const dateOk = validateOptionalFutureDate();
+  if (!inquiryForm.reportValidity() || guestsMessage() || !dateOk) return;
   showToast('Received');
-  e.target.reset();
+  inquiryForm.reset();
   showGuestsNote();
-}
+  dateInput.classList.remove('is-invalid');
+  dateNote.hidden = true;
+  dateNote.textContent = '';
+});
 
 function showToast(msg) {
   const toast = document.getElementById('toast');
   toast.textContent = msg;
   toast.classList.add('show');
-  setTimeout(() => toast.classList.remove('show'), 4200);
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => toast.classList.remove('show'), 4200);
 }
 
 // Scroll fade-in
 const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
+  entries.forEach((entry) => {
     if (entry.isIntersecting) {
       entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
     }
   });
-}, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+}, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
 
-document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+document.querySelectorAll('.fade-in').forEach((el) => {
+  const rect = el.getBoundingClientRect();
+  if (rect.top < window.innerHeight * 0.92 && rect.bottom > 0) {
+    el.classList.add('visible');
+  } else {
+    observer.observe(el);
+  }
+});
+
+// Desktop nav scroll-spy for Cake School sections
+const navSectionLinks = [...document.querySelectorAll('#navLinksDesktop a[href^="#"]')];
+const trackedSections = navSectionLinks
+  .map((link) => ({ link, el: document.querySelector(link.getAttribute('href')) }))
+  .filter((item) => item.el);
+
+function updateActiveNav() {
+  const scrollPos = window.scrollY + window.innerHeight * 0.35;
+  let current = null;
+  for (const item of trackedSections) {
+    if (item.el.offsetTop <= scrollPos) current = item;
+  }
+  navSectionLinks.forEach((a) => a.classList.toggle('active', Boolean(current && a === current.link)));
+}
+
+window.addEventListener('scroll', updateActiveNav, { passive: true });
+updateActiveNav();
 </script>
 
 </body>
